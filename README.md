@@ -1,68 +1,89 @@
+<div align="center">
+
+<img src="site/mark.svg" width="48" height="48" alt="">
+
 # Calit.now
 
-One button for putting an event on a calendar. Visitors can open Google Calendar, Outlook or Yahoo Calendar, or download an iCalendar file for Apple Calendar and other apps. Events are plain HTML data. No account, API key, tracking, iframe or runtime dependencies.
+**Put it on the calendar.**
 
-**[Try the button and generate an embed →](https://oxhq.github.io/calit-now/)**
+Give your event a button people can use with the calendar they already have.<br>
+One snippet, no account, and nothing to run on your server.
 
-## Paste one line
+**[Build your button](https://oxhq.github.io/calit-now/#generator)** · [Try a live example](https://oxhq.github.io/calit-now/) · [Add your own RSVP link](#add-your-own-actions)
 
-Put this classic script **in the body, where you want the button**:
+</div>
+
+## Quick start
+
+[Fill out the generator](https://oxhq.github.io/calit-now/#generator), try the preview, and copy **Quick embed**. Paste it into the body of your page, where you want the button:
 
 ```html
 <script src="https://oxhq.github.io/calit-now/dist/cal-it.embed.js#title=Open+studio&amp;start=2027-04-10"></script>
 ```
 
-That is a one-day event. Each script inserts one button after itself. Configure a different event by editing the URL fragment (everything after `#`), or [use the generator](https://oxhq.github.io/calit-now/) to encode the fields for you. Fragments are not sent to the asset server. Anyone who can see the page can still read them: this is not a way to hide private details.
+That's a one-day event on April 10. Visitors can choose Google Calendar, Outlook, Yahoo Calendar, or download an `.ics` file for Apple Calendar and other calendar apps.
 
-## Or use the component directly
+Each script adds one button. Edit the part after `#` or use the generator to configure another event. The browser doesn't send that fragment to the asset server, but the details are still visible in the page source. Keep private information out of public embeds.
 
-Load the module once, then place as many `<cal-it>` elements as you like:
+### Prefer HTML?
+
+Load the module once, then add a `<cal-it>` wherever you need one:
 
 ```html
 <script type="module" src="https://oxhq.github.io/calit-now/dist/cal-it.js"></script>
 
-<cal-it title="Design night"
-        start="2027-04-10T18:00" end="2027-04-10T20:00"
-        timezone="America/Tijuana" location="Estudio 4" lang="es">
-</cal-it>
+<cal-it
+  title="Design night"
+  start="2027-04-10T18:00"
+  end="2027-04-10T20:00"
+  timezone="America/Tijuana"
+  location="Estudio 4"
+  lang="es"
+></cal-it>
 ```
 
-The same attribute names work in the quick embed. You can change an attribute after the element mounts; the next calendar link or file uses the new value. No remote event ID, account lookup or server-side record is involved. An event a visitor has **already saved** does not automatically change.
+Use **HTML tag** in the generator if you want it to write this version. You can change an attribute after the component loads; the next link or download will use the new details.
 
-| Field | Meaning |
-| --- | --- |
-| `title` | Required event name, in plain text. |
-| `start`, `end` | Date-only `YYYY-MM-DD`, or timed `YYYY-MM-DDTHH:mm[:ss]`. See the rules below. |
-| `timezone` | IANA zone such as `America/Tijuana` for local wall-clock times. |
-| `location`, `description` | Optional plain text. Line breaks are supported. |
-| `uid` | Optional stable iCalendar UID, e.g. `talk-17@example.org`. This is file metadata, not a lookup key. |
-| `lang`, `button` | English (default) or Spanish (`es` or `es-MX`); `button` overrides just the button label. |
-| `providers` | Comma-separated list, in your preferred order. Default: `google,outlook,yahoo,ics`. |
+> **What happens if the event moves?** Update your embed or HTML and new visitors get the new time. Entries already saved in someone's calendar are independent copies. The component doesn't send invitations, update attendees' calendars, or track RSVPs.
 
-### Add your own actions
+## Add your own actions
 
-Put native links or buttons in the named slot. They appear after the built-in calendar choices, in DOM order.
+Already have a registration page, ticket link, or event details? Put it in the same menu. Use the HTML component and add an ordinary link with `slot="actions"`:
 
 ```html
-<cal-it title="Open studio" start="2027-04-10" providers="google,ics"
-        button="Event options">
-  <a slot="actions" href="/events/open-studio/rsvp">Join the event</a>
-  <a slot="actions" href="/events/open-studio/calendar.ics">Subscription details</a>
+<cal-it title="Open studio" start="2027-04-10"
+        providers="google,ics" button="Event options">
+  <a slot="actions" href="/events/open-studio/rsvp">RSVP for open studio</a>
+  <a slot="actions" href="/events/open-studio">Read the event details</a>
 </cal-it>
 ```
 
-Set `providers=""` to show only your own actions; the event still needs valid title and dates. Use `<button slot="actions" type="button">` for your own JavaScript actions and attach handlers as usual. These are your elements and destinations: Calit does not implement RSVP, verify the linked content, or fetch it in the background. The slot is available on the direct HTML component; the one-line quick embed still accepts event attributes in its URL, not HTML.
+Your actions appear after the calendar choices, in the order you write them. Set `providers=""` for a custom-only menu; the event still needs a valid title and date. For an action that runs your own JavaScript, use `<button slot="actions" type="button">` and attach your handler as usual.
 
-### Dates without surprises
+[Try the custom menu in the demo](https://oxhq.github.io/calit-now/#custom-actions) or open the [full HTML example](examples/component.html). The one-line quick embed takes event settings, not arbitrary HTML, so use the component when you need the slot.
 
-- For an all-day event, the end date is **exclusive**. April 10–12 inclusive is `start="2027-04-10" end="2027-04-13"`. Omit `end` for one day.
-- A timed event needs both endpoints. Use local times plus a named zone, or give each endpoint its own `Z` or numeric offset (`2027-04-10T18:00-07:00`). An explicit offset determines the instant.
-- A wall-clock time that does not exist, or occurs twice during a daylight-saving transition, is rejected rather than guessed. Use an explicit offset to pick an instant.
-- Invalid input disables the button instead of silently creating the wrong event. The headless API throws an error so forms can validate before export.
+## Event settings
 
-### Match your site's style
+These names work as HTML attributes or in the quick embed's URL fragment.
 
-CSS custom properties and shadow parts work from your page's own stylesheet:
+| Setting | What to enter |
+| --- | --- |
+| `title` | Required event name, as plain text. |
+| `start`, `end` | A date (`2027-04-10`) or date and time (`2027-04-10T18:00`). See the examples below. |
+| `timezone` | An IANA zone like `America/Tijuana`, for times without an offset. |
+| `location`, `description` | Optional plain text. Line breaks are supported. |
+| `lang` | English by default; use `es` or `es-MX` for Spanish. |
+| `button` | Your own button label. The menu keeps the selected language. |
+| `providers` | Comma-separated choices in the order you want. Default: `google,outlook,yahoo,ics`. |
+| `uid` | Optional iCalendar identity like `talk-17@example.org`. Not a hosted event ID. |
+
+- **One day:** use `start="2027-04-10"` and leave out `end`.
+- **Several days:** `end` is exclusive. April 10 through April 12 is `start="2027-04-10" end="2027-04-13"`. The generator handles this for you: choose April 12 as the last day.
+- **Timed:** include both start and end. Add a named time zone or put `Z` or a numeric offset on each endpoint, such as `2027-04-10T18:00-07:00`. An explicit offset determines the instant. If a clock change makes a local time ambiguous or nonexistent, the button won't silently guess.
+
+### Make it look like your site
+
+Set CSS variables or target the component's exposed parts from your stylesheet:
 
 ```css
 cal-it {
@@ -70,42 +91,41 @@ cal-it {
   --cal-it-on-accent: white;
   --cal-it-radius: 999px;
 }
+
 cal-it::part(button) { font-family: inherit; }
-cal-it::part(menu)   { border-radius: .75rem; }
+cal-it::part(menu) { border-radius: .75rem; }
 cal-it::part(option):hover { text-decoration: underline; }
 ```
 
-The available parts are `button`, `menu`, `option` and `error`. The picker supports Tab, Enter/Space, Arrow Down to the first available action, and Escape to close.
+Parts: `button`, `menu`, `option`, `error`. The picker works with Tab, Enter or Space, Arrow Down to reach the first choice, and Escape to close.
 
-## Self-host or use the headless API
+## Host it yourself
 
-Each file in [the demo's distribution](https://oxhq.github.io/calit-now/) is standalone. Save [the component](https://oxhq.github.io/calit-now/dist/cal-it.js), [the embed](https://oxhq.github.io/calit-now/dist/cal-it.embed.js), or [the headless module](https://oxhq.github.io/calit-now/dist/core.js) to your own static server. Change the script URL in your snippet and keep the same fragment or tag. Pin a local copy if you need a fixed version. The GitHub Pages URLs track the project's current version.
+Download the standalone [HTML component](https://oxhq.github.io/calit-now/dist/cal-it.js), [quick embed](https://oxhq.github.io/calit-now/dist/cal-it.embed.js), or [headless module](https://oxhq.github.io/calit-now/dist/core.js) and serve it from your own site. Change the script URL in your snippet; keep the attributes or fragment. The demo's URLs follow the latest build, so keep a copy if you need to pin a version.
 
-The core runs without a DOM, including in Node. Download the module as `core.mjs` for Node, or use `dist/core.js` in an ES module project:
+Want to generate links or `.ics` files without rendering a button? The headless module works without a DOM. In Node, use an ES module project or save it as `core.mjs`.
 
 ```js
-import { normalizeEvent, buildCalendarLinks, toICS } from "./dist/core.js";
+import { buildCalendarLinks, toICS } from './core.mjs';
 
-const event = { title: "Open studio", start: "2027-04-10" };
-const { allDay, from, until } = normalizeEvent(event); // UTC epoch milliseconds
+const event = { title: 'Open studio', start: '2027-04-10' };
 const { google, outlook, yahoo } = buildCalendarLinks(event);
-const fileContents = toICS(event); // text/calendar, CRLF, UTF-8 line folding
+const calendarFile = toICS(event);
 ```
 
-Omit `uid` for a deterministic, content-derived file identity. Supply your own if two simultaneous events need distinct IDs or edits should retain an identity. Calendar clients decide how they treat imported files. URL-based integrations open the provider’s compose screen; Calit.now does not write directly to anyone’s calendar.
+Calendar links open the provider's event editor; they don't write the event directly. Give a file a `uid` if it should retain its identity across edits. Otherwise Calit derives one from the content. How imports with the same UID are treated depends on the calendar app.
 
-## Examples & development
+## Examples and development
 
-[Direct component](examples/component.html) · [Two independent embeds](examples/quick-embed.html) · [Headless export](examples/headless.mjs)
+[HTML component with custom action](examples/component.html) · [Two independent embeds](examples/quick-embed.html) · [Headless export](examples/headless.mjs)
 
 ```sh
 npm ci
 npm test
-npm run build
+npx playwright-core install chromium
+npm run test:browser
 ```
 
-Open the HTML examples from a local HTTP server at the repository root after building. To run the real-browser check, install Chromium with `npx playwright-core install chromium`, then run `npm run test:browser`. You can point `CALIT_BROWSER` to an existing Chrome/Chromium executable instead. The script starts two loopback servers to test loading the real bundles across origins.
+The test command builds `dist/`. Serve the repo root over HTTP to open the HTML examples. `CALIT_BROWSER` can point the browser test at an existing Chrome or Chromium executable.
 
-## License
-
-[MIT](LICENSE). Calit.now carries forward calendar-date and file-format work from David Garay's [Calendarizer](https://github.com/garaekz/calendarizer) and uses a new component and embed API.
+[MIT](LICENSE). Built on calendar-date and file-format work from [Calendarizer](https://github.com/garaekz/calendarizer).

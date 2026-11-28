@@ -21,7 +21,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open-source web component</p>
         <h1 id="intro-title">Put it on<br><em>the calendar.</em></h1>
-        <p class="lede">Give visitors an easy way to save your event. One button for their calendar of choice, with no account, iframe, or tracking.</p>
+        <p class="lede">You have a date. Give people a button to save it. Works with Google Calendar, Outlook, Yahoo, and calendar apps that open .ics files. No account or tracking.</p>
         <div class="hero-actions"><a class="primary" href="#generator">Build a button <span aria-hidden="true">↓</span></a><a class="textlink" href="#installation">How it works</a></div>
       </div>
       <article class="specimen" aria-label="Interactive example: Open studio night">
@@ -56,7 +56,7 @@
       <div class="shell">
         <div class="section-kicker"><span>01 / Generator</span><i aria-hidden="true"></i></div>
         <h2 id="builder-title" class="section-title">Make your button.</h2>
-        <p class="section-lede">Enter the details, try the preview, then copy the snippet into your page.</p>
+        <p class="section-lede">Add your date and time, give the button a try, and copy the snippet when it looks right.</p>
         <noscript>The interactive preview and generator need JavaScript. <a href="https://github.com/oxhq/calit-now">See the repository for plain HTML examples.</a></noscript>
         <div class="workspace">
           <form id="event-form" novalidate>
@@ -98,8 +98,24 @@
       <h2 id="manual-title" class="section-title">Two ways to embed.</h2>
       <div class="manual-grid">
         <article><span class="index">A / ONE SCRIPT</span><h3>Drop it in.</h3><p>Paste the quick embed in the body of your page, right where you want the button. The event details travel in the script URL’s fragment, not to an event API.</p></article>
-        <article><span class="index">B / YOUR MARKUP</span><h3>Make it yours.</h3><p>Load the module once, then add a <code>&lt;cal-it&gt;</code> tag for each event. Style the documented CSS parts, or serve the files from your own domain.</p></article>
+        <article><span class="index">B / YOUR MARKUP</span><h3>Make it yours.</h3><p>Load the module once, then add a <code>&lt;cal-it&gt;</code> tag for each event. Match your site with CSS, host the files yourself, or put your own registration link in the menu.</p></article>
       </div>
+      <article class="action-example" id="custom-actions" aria-labelledby="actions-title">
+        <div>
+          <span class="index">C / YOUR OWN LINKS</span>
+          <h3 id="actions-title">Give them a next step.</h3>
+          <p>Put a signup, ticket, or event-details link next to the calendar choices. Open the menu and try <strong>See studio details</strong>.</p>
+          <a class="textlink" href="https://github.com/oxhq/calit-now#add-your-own-actions">See the HTML for custom actions</a>
+        </div>
+        <div class="action-sample">
+          <p class="eyebrow quiet">Try it</p>
+          <cal-it title="Open studio night" start="2027-10-16" providers="google,ics" button="Studio options">
+            <a slot="actions" href="#studio-details">See studio details</a>
+          </cal-it>
+          <p id="studio-details" tabindex="-1"><strong>Open studio night</strong><br>Studio 04, Tijuana. A sample event, no signup required.</p>
+        </div>
+      </article>
+      <p class="copy-note"><strong>Saving makes a copy.</strong> If you change your event later, update the embed. Entries people already saved won't move automatically.</p>
       <a class="textlink" href="https://github.com/oxhq/calit-now#readme">Read the documentation <span aria-hidden="true">↗</span></a>
     </section>
   </main>
