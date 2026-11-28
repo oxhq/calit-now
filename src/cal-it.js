@@ -22,12 +22,14 @@ const copy = {
   en: {
     action: "Add to calendar",
     group: "Choose a calendar",
+    options: "Choose an option",
     ics: "Download .ics",
     invalid: "Check this event’s dates and title.",
   },
   es: {
     action: "Agregar al calendario",
     group: "Elige un calendario",
+    options: "Elige una opción",
     ics: "Descargar .ics",
     invalid: "Revisa las fechas y el título del evento.",
   },
@@ -47,6 +49,11 @@ button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offs
   background:#fff;color:#19271e;box-shadow:0 .4em 1.3em #17271b24}
 a{display:block;padding:.5em .7em;border-radius:.3em;color:inherit;text-decoration:none}
 a:hover,a:focus-visible{background:#eaf1eb}
+::slotted(a),::slotted(button){display:block;width:100%;padding:.5em .7em;border:0;border-radius:.3em;font:inherit;
+  background:transparent;color:inherit;text-align:start;text-decoration:none;cursor:pointer}
+::slotted(a:hover),::slotted(button:hover),::slotted(:focus-visible){background:#eaf1eb}
+::slotted(:focus-visible){outline:2px solid currentColor;outline-offset:1px}
+::slotted(button:disabled){opacity:.65;cursor:not-allowed}
 [role=status]{display:block;max-width:25em;font-size:.85em}
 [hidden]{display:none!important}
 `;
@@ -61,6 +68,7 @@ if (!customElements.get("cal-it")) {
     static observedAttributes = attributes;
     #button;
     #menu;
+    #actions;
     #error;
     #download;
     #outside = (event) => {
@@ -79,6 +87,9 @@ if (!customElements.get("cal-it")) {
       this.#menu.id = "cal-options";
       this.#menu.hidden = true;
       this.#menu.setAttribute("role", "group");
+      this.#actions = document.createElement("slot");
+      this.#actions.name = "actions";
+      this.#menu.append(this.#actions);
       this.#error = part(document.createElement("span"), "error");
       this.#error.id = "cal-error";
       this.#error.setAttribute("role", "status");
@@ -99,8 +110,17 @@ if (!customElements.get("cal-it")) {
         ) {
           event.preventDefault();
           this.#open(true);
-          this.#menu.firstElementChild?.focus();
+          const first = this.#menu.querySelector("a") ?? this.#customActions()[0];
+          first?.focus();
         }
+      });
+      this.#actions.addEventListener("slotchange", () => this.#render());
+      this.#actions.addEventListener("click", (event) => {
+        const action = this.#customActions().find((el) => event.composedPath().includes(el));
+        if (!action) return;
+        const restore = this.ownerDocument.activeElement === action;
+        this.#open(false);
+        if (restore) this.#button.focus();
       });
       this.addEventListener("focusout", () =>
         queueMicrotask(() => {
@@ -129,10 +149,16 @@ if (!customElements.get("cal-it")) {
       if (this.#download) URL.revokeObjectURL(this.#download);
       this.#download = null;
     }
+    #customActions() {
+      return this.#actions.assignedElements().filter((el) => el.matches("a[href]:not([hidden]), button:not(:disabled):not([hidden])"));
+    }
     #render() {
       this.#open(false);
       this.#release();
-      this.#menu.replaceChildren();
+      while (this.#menu.firstElementChild !== this.#actions) {
+        this.#menu.firstElementChild.remove();
+      }
+      const custom = this.#customActions();
       const data = Object.fromEntries(
         attributes
           .filter((name) => this.hasAttribute(name))
@@ -148,7 +174,7 @@ if (!customElements.get("cal-it")) {
         .split("-")[0];
       const t = lang === "es" ? copy.es : copy.en;
       this.#button.textContent = data.button?.trim() || t.action;
-      this.#menu.setAttribute("aria-label", t.group);
+      this.#menu.setAttribute("aria-label", custom.length ? t.options : t.group);
       this.#error.hidden = true;
       this.#button.disabled = false;
       this.#button.removeAttribute("aria-describedby");
@@ -157,7 +183,9 @@ if (!customElements.get("cal-it")) {
         const providers =
           data.providers == null
             ? choices
-            : [
+            : data.providers.trim() === ""
+              ? []
+              : [
                 ...new Set(
                   data.providers
                     .toLowerCase()
@@ -165,7 +193,7 @@ if (!customElements.get("cal-it")) {
                     .map((s) => s.trim()),
                 ),
               ];
-        if (!providers.length || providers.some((p) => !choices.includes(p)))
+        if ((!providers.length && !custom.length) || providers.some((p) => !choices.includes(p)))
           throw new RangeError("Invalid providers");
         for (const provider of providers) {
           const link = part(document.createElement("a"), "option");
@@ -187,7 +215,7 @@ if (!customElements.get("cal-it")) {
             link.rel = "noopener noreferrer";
           }
           link.addEventListener("click", () => this.#open(false));
-          this.#menu.append(link);
+          this.#menu.insertBefore(link, this.#actions);
         }
       } catch {
         this.#button.disabled = true;

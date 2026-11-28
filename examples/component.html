@@ -3,5 +3,8 @@
 <script type="module" src="../dist/cal-it.js"></script>
 <style>body{font:1rem/1.6 system-ui;max-width:35rem;margin:4rem auto;padding:1rem}cal-it{--cal-it-accent:#273f99;--cal-it-radius:999px}cal-it::part(option):hover{text-decoration:underline}</style>
 </head><body><h1>Design night</h1><p>April 10, 2027 · 6–8 pm in Tijuana</p>
-<cal-it title="Design night" start="2027-04-10T18:00" end="2027-04-10T20:00" timezone="America/Tijuana" location="Estudio 4" lang="es"></cal-it>
+<cal-it title="Design night" start="2027-04-10T18:00" end="2027-04-10T20:00" timezone="America/Tijuana" location="Estudio 4" lang="es" button="Opciones del evento">
+  <a slot="actions" href="#rsvp">Cómo confirmar asistencia</a>
+</cal-it>
+<section id="rsvp"><h2>Confirmar asistencia</h2><p>Ejemplo de una acción definida por el sitio.</p></section>
 </body></html>

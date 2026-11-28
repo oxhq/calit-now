@@ -39,6 +39,20 @@ The same attribute names work in the quick embed. You can change an attribute af
 | `lang`, `button` | English (default) or Spanish (`es` or `es-MX`); `button` overrides just the button label. |
 | `providers` | Comma-separated list, in your preferred order. Default: `google,outlook,yahoo,ics`. |
 
+### Add your own actions
+
+Put native links or buttons in the named slot. They appear after the built-in calendar choices, in DOM order.
+
+```html
+<cal-it title="Open studio" start="2027-04-10" providers="google,ics"
+        button="Event options">
+  <a slot="actions" href="/events/open-studio/rsvp">Join the event</a>
+  <a slot="actions" href="/events/open-studio/calendar.ics">Subscription details</a>
+</cal-it>
+```
+
+Set `providers=""` to show only your own actions; the event still needs valid title and dates. Use `<button slot="actions" type="button">` for your own JavaScript actions and attach handlers as usual. These are your elements and destinations: Calit does not implement RSVP, verify the linked content, or fetch it in the background. The slot is available on the direct HTML component; the one-line quick embed still accepts event attributes in its URL, not HTML.
+
 ### Dates without surprises
 
 - For an all-day event, the end date is **exclusive**. April 10–12 inclusive is `start="2027-04-10" end="2027-04-13"`. Omit `end` for one day.
@@ -61,7 +75,7 @@ cal-it::part(menu)   { border-radius: .75rem; }
 cal-it::part(option):hover { text-decoration: underline; }
 ```
 
-The available parts are `button`, `menu`, `option` and `error`. The picker supports Tab, Enter/Space, Arrow Down to the first link, and Escape to close.
+The available parts are `button`, `menu`, `option` and `error`. The picker supports Tab, Enter/Space, Arrow Down to the first available action, and Escape to close.
 
 ## Self-host or use the headless API
 

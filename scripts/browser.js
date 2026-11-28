@@ -42,6 +42,13 @@ const [host, origin] = await listen((req, res) => {
   <style>cal-it::part(button){border-top-width:7px}</style></head><body>
   <cal-it title="Direct" start="2026-12-03T17:00" end="2026-12-03T19:00" timezone="America/Tijuana"></cal-it>
   <script src="${embed("Uno & Dos")}"></script><script src="${embed("Tres 🗓")}"></script>
+  <cal-it title="Extras" start="2027-04-10" providers="ics" button="Calendar options">
+    <a slot="actions" href="#rsvp" id="rsvp-link">RSVP</a>
+    <button slot="actions" type="button" id="custom-action" onclick="this.dataset.clicked='yes'">Remind me</button>
+  </cal-it>
+  <cal-it title="Custom only" start="2027-04-10" providers="" button="RSVP options">
+    <a slot="actions" href="#follow" id="follow-link">Follow</a>
+  </cal-it>
   <button id="outside">Outside</button></body></html>`);
 });
 let browser;
@@ -62,10 +69,10 @@ try {
   await page.goto(origin);
   assert.equal(
     await page.locator("cal-it").count(),
-    3,
-    "direct + two independent snippet elements",
+    5,
+    "direct, two independent snippets, and two custom action menus",
   );
-  const [one, two, three] = await page.locator("cal-it").all();
+  const [one, two, three, extra, customOnly] = await page.locator("cal-it").all();
   const toggle = one.getByRole("button", { name: "Add to calendar" });
   await toggle.click();
   assert.equal(
@@ -125,10 +132,36 @@ try {
     hits.every((h) => /^\/dist\/cal-it(\.embed)?\.js$/.test(h)),
     "CDN must receive only asset paths, not event data",
   );
+  const actionToggle = extra.getByRole("button", { name: "Calendar options" });
+  const customButton = extra.locator("#custom-action");
+  const rsvp = extra.getByRole("link", { name: "RSVP" });
+  assert.equal(await rsvp.isVisible(), false);
+  await actionToggle.focus();
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await extra.getByRole("link", { name: "Download .ics" }).evaluate((el) => el.getRootNode().activeElement === el), true);
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "rsvp-link");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Enter");
+  assert.equal(await customButton.getAttribute("data-clicked"), "yes");
+  assert.equal(await actionToggle.getAttribute("aria-expanded"), "false");
+  assert.equal(await actionToggle.evaluate((el) => el.getRootNode().activeElement === el), true);
+  const customToggle = customOnly.getByRole("button", { name: "RSVP options" });
+  await customToggle.focus();
+  await page.keyboard.press("ArrowDown");
+  const follow = customOnly.getByRole("link", { name: "Follow" });
+  assert.equal(await follow.evaluate((el) => document.activeElement === el), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await follow.isVisible(), false);
+  await customToggle.click();
+  await follow.click();
+  assert.equal(new URL(page.url()).hash, "#follow");
+  await customOnly.locator("#follow-link").evaluate((el) => el.remove());
+  await page.waitForFunction(() => document.querySelector('cal-it[title="Custom only"]').shadowRoot.querySelector('button').disabled);
   assert.deepEqual(errors, []);
   assert.deepEqual(foreign, []);
   console.log(
-    "PASS: cross-origin standalone embeds, isolation, timezone, file download, CSS parts, keyboard, reactive props, invalid input and external request guard.",
+    "PASS: cross-origin standalone embeds, isolation, timezone, file download, CSS parts, keyboard, slotted links and buttons, custom-only actions, reactive props, invalid input and external request guard.",
   );
 } finally {
   if (browser) await browser.close();
