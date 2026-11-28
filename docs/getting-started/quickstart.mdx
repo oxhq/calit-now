@@ -1,0 +1,25 @@
+---
+title: "Quickstart"
+description: "Add your first calendar button with one script."
+---
+
+1. Open the [button generator](https://oxhq.github.io/calit-now/#generator).
+2. Enter the event name and date. For a timed event, pick the event's timezone, not necessarily yours.
+3. Choose **Quick embed**, copy the script, and paste it into an HTML block in the body of your page.
+4. Open the published page, expand **Add to calendar**, and try a provider and the file download.
+
+This example creates an all-day event on April 10:
+
+```html
+<script src="https://oxhq.github.io/calit-now/dist/cal-it.embed.js#title=Open+studio&amp;start=2027-04-10"></script>
+```
+
+The settings come after the `#`; each script adds one button. The fragment is not sent as part of the script request, but anyone who can see your page can read the event settings. Don't put private meeting links or customer details in a public snippet.
+
+## Check your result
+
+- Google Calendar, Outlook, and Yahoo open a prefilled editor. The visitor still saves.
+- **Download .ics** produces a file for Apple Calendar and other compatible apps. Importing it does not subscribe to changes.
+- If your CMS strips scripts, use a page or HTML block that allows them. See [Troubleshooting](/help/troubleshooting).
+
+Use the [HTML component](/oss/component) if you need custom actions, per-button styling, or changes from JavaScript after the page loads.

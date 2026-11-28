@@ -1,0 +1,14 @@
+---
+title: "Save, subscribe, or join?"
+description: "Understand what happens to the calendar entry after a visitor clicks."
+---
+
+| Action | What the visitor gets | If the organizer changes the event | Guest list |
+| --- | --- | --- | --- |
+| Save a copy | An independent entry, via a provider editor or an imported file | Previously saved copies do not update | No |
+| Subscribe for updates | A read-only calendar feed | The calendar app picks up changes on refresh | No |
+| Join with Google | A Google Calendar invitation to the organizer's event | The organizer can update that invitation; the guest's Google Calendar behavior depends on the invite state | Added as a guest after the join flow succeeds; not automatically a confirmed RSVP |
+
+A **Managed** embed can be up to date on your website while an old copy in a guest's calendar is not. Treat those as separate surfaces. “Live embed” describes what the button loads; “subscription” describes what the calendar refreshes.
+
+For a one-off event with a fixed schedule, start with the [OSS button](/oss/component). If reschedules matter, point visitors to the [Managed page](/managed/publish-and-share) and explain whether you want them to follow the event or join it.

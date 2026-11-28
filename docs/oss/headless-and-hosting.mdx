@@ -1,0 +1,35 @@
+---
+title: "Headless JavaScript and self-hosting"
+description: "Generate calendar links and .ics files without the widget or Calit hosting."
+---
+
+For a deploy you control, download the built assets once and serve them with a JavaScript MIME type from your own origin. Or build them with `npm ci && npm run build` from the [OSS repository](https://github.com/oxhq/calit-now). These are standalone assets; this guide doesn't assume a published npm package.
+
+| File | Use |
+| --- | --- |
+| [cal-it.js](https://oxhq.github.io/calit-now/dist/cal-it.js) | HTML custom element. |
+| [cal-it.embed.js](https://oxhq.github.io/calit-now/dist/cal-it.embed.js) | One script per button; retains the settings fragment. |
+| [core.js](https://oxhq.github.io/calit-now/dist/core.js) | ES module usable without a DOM. |
+
+## Public functions
+
+```js
+import { buildCalendarLinks, normalizeEvent, toICS } from './core.mjs';
+
+const event = {
+  title: 'Open studio',
+  start: '2027-04-10',
+  uid: 'open-studio-2027@example.org',
+};
+const normalized = normalizeEvent(event);
+const { google, outlook, yahoo } = buildCalendarLinks(event);
+const content = toICS(event);
+```
+
+In Node, save the module as `core.mjs` or use an ES module project.
+
+- `normalizeEvent(event)` returns `from` and `until` as epoch milliseconds, `allDay`, and the normalized metadata. Invalid input throws.
+- `buildCalendarLinks(event)` returns the three provider editor URLs; it does not make any network requests.
+- `toICS(event, { now })` returns iCalendar text. The optional `now` is a Date to control the export timestamp in tests. Supply a stable `uid` to identify the same event across exports; reimport behavior depends on the calendar app.
+
+GitHub Pages demo URLs follow the current build. For reproducibility, keep your own release copy and keep its filename versioned. You can build and validate examples with `npm test`; the browser suite is `npm run test:browser` after installing Chromium as described in the repository.

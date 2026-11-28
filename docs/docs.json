@@ -1,0 +1,15 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Calit.now",
+  "colors": {"primary": "#1241d2", "light": "#a5b9ff", "dark": "#1241d2"},
+  "favicon": "/mark.svg",
+  "navigation": {"groups": [
+    {"group": "Get started", "pages": ["index", "getting-started/quickstart", "getting-started/calendar-behavior"]},
+    {"group": "Open-source button", "pages": ["oss/component", "oss/date-and-time", "oss/customize", "oss/headless-and-hosting"]},
+    {"group": "Managed preview", "pages": ["managed/publish-and-share", "managed/google-invitations", "managed/calendar-subscriptions"]},
+    {"group": "Help", "pages": ["help/troubleshooting"]}
+  ]},
+  "navbar": {"primary": {"type": "button", "label": "Build a button", "href": "https://oxhq.github.io/calit-now/#generator"}},
+  "footer": {"socials": {"github": "https://github.com/oxhq/calit-now"}}
+}
