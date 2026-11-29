@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="site/mark.svg" width="48" height="48" alt="">
+<img src="https://oxhq.github.io/calit-now/mark.svg" width="48" height="48" alt="">
 
 # Calit.now
 
@@ -24,6 +24,14 @@ One snippet, no account, and nothing to run on your server.
 That's a one-day event on April 10. Visitors can choose Google Calendar, Outlook, Yahoo Calendar, or download an `.ics` file for Apple Calendar and other calendar apps.
 
 Each script adds one button. Edit the part after `#` or use the generator to configure another event. The browser doesn't send that fragment to the asset server, but the details are still visible in the page source. Keep private information out of public embeds.
+
+### Install from npm
+
+```sh
+npm install @oxhq/calit-now
+```
+
+Import `@oxhq/calit-now` in your browser entry point to register `<cal-it>`, then use the HTML below. Use `@oxhq/calit-now/core` for calendar helpers without the web component.
 
 ### Prefer HTML?
 

@@ -3,6 +3,8 @@ title: "Web component"
 description: "Use the cal-it element and choose what appears in its menu."
 ---
 
+## Use a script tag
+
 Load the module once and put an element anywhere you want a button:
 
 ```html
@@ -13,6 +15,14 @@ Load the module once and put an element anywhere you want a button:
         timezone="America/Tijuana"
         lang="es-MX"></cal-it>
 ```
+
+## Install from npm
+
+```sh
+npm install @oxhq/calit-now
+```
+
+Import `@oxhq/calit-now` in your browser entry point to register `<cal-it>`, then use the same HTML without the script tag. Use `@oxhq/calit-now/core` for calendar helpers without the web component.
 
 ## Attribute reference
 
