@@ -1,123 +1,56 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f5ee">
-  <meta name="description" content="Build a free add-to-calendar button for your event. Preview it, copy one snippet, and host it wherever you want.">
-  <title>Calit.now — A calendar button for the open web</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1019">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9fc">
+  <title>Calit.now · Put it on the calendar</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="display.css"><link rel="stylesheet" href="styles.css">
   <script type="module" src="./app.js"></script>
-</head>
-<body>
+</head><body>
   <a class="skip" href="#generator">Skip to button generator</a>
-  <header class="top shell">
-    <a class="wordmark" href="./" aria-label="Calit.now home"><img src="./mark.svg" width="31" height="31" alt="">Calit<span>.now</span></a>
-    <nav aria-label="Main navigation"><a href="#generator">Generator</a><a href="https://github.com/oxhq/calit-now">GitHub <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main>
-    <section class="hero shell" aria-labelledby="intro-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Open-source web component</p>
-        <h1 id="intro-title">Put it on<br><em>the calendar.</em></h1>
-        <p class="lede">You have a date. Give people a button to save it. Works with Google Calendar, Outlook, Yahoo, and calendar apps that open .ics files. No account or tracking.</p>
-        <div class="hero-actions"><a class="primary" href="#generator">Build a button <span aria-hidden="true">↓</span></a><a class="textlink" href="#installation">How it works</a></div>
+  <header class="top"><div class="shell"><a class="wordmark" href="./" aria-label="Calit.now home"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><rect width="32" height="32" fill="currentColor" rx="8"/><path d="M9 13h14v10H9z M9 13v-3h14v3 M12 8v4 M20 8v4 M13 18l2 2 4-4" stroke="var(--logo-line)" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg><span>Calit<b>.now</b></span></a><nav aria-label="Main navigation"><a href="#generator">Generator</a><a href="#guide">How it works</a><a class="github" href="https://github.com/oxhq/calit-now">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="masthead">
+      <div class="opening">
+        <h1 id="masthead">Put it on<br>the <span>calendar.</span></h1>
+        <p>Give people a date they can save to their calendar. No signup, no tracking. Just a button for your site.</p>
+        <a class="primary" href="#generator">Build a button <span aria-hidden="true">↓</span></a>
       </div>
       <article class="specimen" aria-label="Interactive example: Open studio night">
-        <div class="poster">
-          <div class="poster-line"><span>Field notes / No. 01</span><span aria-hidden="true">✳</span></div>
-          <svg class="orbit" viewBox="0 0 420 175" aria-hidden="true" fill="none" preserveAspectRatio="xMidYMid meet">
-            <g stroke="currentColor" stroke-width="1.65">
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" />
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(15 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(30 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(45 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(60 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(75 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(90 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(105 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(120 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(135 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(150 210 87.5)"/>
-              <ellipse cx="210" cy="87.5" rx="104" ry="28" transform="rotate(165 210 87.5)"/>
-            </g>
-          </svg>
-          <div class="poster-line"><span>Open studio series</span><span>Oct 16 / 2027</span></div>
+        <div class="sheet">
+          <p class="sheet-date"><span>Saturday</span><strong>16</strong><span>Oct 2027</span></p>
+          <div class="schedule" aria-hidden="true"><span>5 PM</span><span>6 PM</span><span>7 PM</span><span>8 PM</span></div>
+          <div class="slot"><span class="slot-line" aria-hidden="true"></span><h2>Open studio night</h2><p>6–8 PM · Tijuana</p></div>
         </div>
-        <div class="specimen-body">
-          <p class="eyebrow quiet">Interactive example</p><h2>Open studio night</h2>
-          <p>Sat, Oct 16 · 6:00 PM, Tijuana</p>
-          <cal-it title="Open studio night" start="2027-10-16T18:00" end="2027-10-16T20:00" timezone="America/Tijuana" location="Studio 04, Tijuana"></cal-it>
-        </div>
+        <div class="sheet-footer"><span>You’re the guest. Try it.</span><cal-it title="Open studio night" start="2027-10-16T18:00" end="2027-10-16T20:00" timezone="America/Tijuana" location="Studio 04, Tijuana"></cal-it></div>
       </article>
     </section>
-    <section class="generator" id="generator" aria-labelledby="builder-title">
-      <div class="shell">
-        <div class="section-kicker"><span>01 / Generator</span><i aria-hidden="true"></i></div>
-        <h2 id="builder-title" class="section-title">Make your button.</h2>
-        <p class="section-lede">Add your date and time, give the button a try, and copy the snippet when it looks right.</p>
-        <noscript>The interactive preview and generator need JavaScript. <a href="https://github.com/oxhq/calit-now">See the repository for plain HTML examples.</a></noscript>
-        <div class="workspace">
-          <form id="event-form" novalidate>
-            <div class="panel-head"><h3>Event details</h3><span class="index">01A</span></div>
-            <label for="event-title">Event title</label>
-            <input id="event-title" name="title" value="Open studio night" required>
-            <div class="date-row">
-              <div><label for="start">Starts</label><input type="datetime-local" name="start" id="start" value="2027-10-16T18:00" required></div>
-              <div><label for="end">Ends</label><input type="datetime-local" name="end" id="end" value="2027-10-16T20:00" required></div>
-            </div>
-            <label class="check"><input id="all-day" type="checkbox"> All-day event</label>
-            <div id="zone-field"><label for="zone">Time zone</label><input id="zone" name="timezone" list="zones" value="America/Tijuana" required spellcheck="false" autocomplete="off"><datalist id="zones"></datalist></div>
-            <label for="place">Location <small>optional</small></label><input id="place" name="location" value="Studio 04, Tijuana">
-            <details><summary>More options <span aria-hidden="true">+</span></summary>
-              <label for="description">Description <small>optional</small></label><textarea name="description" id="description" rows="2"></textarea>
-              <label for="language">Button language</label><select name="lang" id="language"><option value="en">English</option><option value="es">Español</option></select>
-              <label for="button-label">Button text <small>optional</small></label><input id="button-label" name="button" placeholder="Use the default label">
-            </details>
-          </form>
-          <div class="output">
-            <div class="preview">
-              <div class="panel-head"><h3>Live preview</h3><span class="index">01B</span></div>
-              <div id="preview-card"><span class="stub" aria-hidden="true"><b id="month">OCT</b><strong id="day">16</strong></span><div class="preview-info"><h4 id="preview-title">Open studio night</h4><p id="preview-time"></p><div id="preview-button"></div></div></div>
-              <p id="error" class="error" role="status" hidden></p>
-            </div>
-            <div class="snippet">
-              <div class="panel-head"><h3>Embed code</h3><span class="index">01C</span></div>
-              <div class="modes" role="group" aria-label="Embed format"><button type="button" id="quick" aria-pressed="true">Quick embed</button><button type="button" id="html" aria-pressed="false">HTML tag</button></div>
-              <pre tabindex="0" aria-label="Generated embed code"><code id="code"></code></pre>
-              <div class="copy-line"><button class="copy" type="button" id="copy">Copy snippet <span aria-hidden="true">⧉</span></button><span role="status" id="copy-status"></span></div>
-              <p id="mode-help"></p>
-            </div>
-          </div>
-        </div>
+    <section class="build" id="generator" aria-labelledby="builder-title"><div class="shell">
+      <div class="section-heading"><h2 id="builder-title">Make your button.</h2><p>Edit the sample or bring your own date.</p></div>
+      <noscript>The live preview and code generator need JavaScript. <a href="https://github.com/oxhq/calit-now#readme">Read the HTML examples on GitHub.</a></noscript>
+      <div class="workbench">
+        <section class="inputs" aria-label="Event details">
+          <div class="panel-head"><h3>Event details</h3><a class="preview-jump" href="#result">Preview &amp; code ↓</a></div>
+          <form id="event-form"><label for="event-title">Event name</label><input id="event-title" name="title" value="Open studio night" maxlength="180" required><div class="formrow"><div><label for="start">Starts</label><input id="start" name="start" type="datetime-local" value="2027-10-16T18:00" required></div><div><label for="end">Ends</label><input id="end" name="end" type="datetime-local" value="2027-10-16T20:00" required></div></div><label class="check"><input type="checkbox" id="all-day"> All-day event</label><div id="zone-field"><label for="zone">Time zone</label><input name="timezone" id="zone" list="zones" value="America/Tijuana"><datalist id="zones"></datalist></div><details class="extra"><summary>Location, description &amp; button text</summary><label for="place">Location</label><input id="place" name="location" value="Studio 04, Tijuana"><label for="description">Description</label><textarea id="description" name="description" rows="2"></textarea><label for="button-label">Button text</label><input id="button-label" name="button" placeholder="Add to calendar"><label for="language">Menu language</label><select id="language" name="lang"><option value="en">English</option><option value="es">Español</option></select></details></form>
+        </section>
+        <section class="result" id="result" aria-label="Preview and embed code">
+          <div class="panel-head"><h3>Live preview</h3></div>
+          <p id="error" role="status" hidden></p>
+          <div id="preview-card" class="entry"><div class="stub" aria-hidden="true"><span id="month"></span><strong id="day"></strong></div><div class="entry-info"><h4 id="preview-title"></h4><p id="preview-time"></p><div id="preview-button"></div></div></div>
+          <div class="snippet" id="code-area"><div class="snippet-head"><h3>Embed code</h3><button type="button" id="copy"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M10 5V3.5A1.5 1.5 0 0 0 8.5 2h-5A1.5 1.5 0 0 0 2 3.5v5A1.5 1.5 0 0 0 3.5 10H5"/></svg>Copy code</button></div><div class="formats" role="group" aria-label="Embed format"><button id="quick" type="button" aria-pressed="true">Quick embed</button><button id="html" type="button" aria-pressed="false">HTML tag</button></div><pre tabindex="0" aria-label="Generated code"><code id="code"></code></pre><p id="mode-help"></p><span id="copy-status" role="status"></span></div>
+        </section>
       </div>
-    </section>
-    <section id="installation" class="manual shell" aria-labelledby="manual-title">
-      <div class="section-kicker"><span>02 / Field guide</span><i aria-hidden="true"></i></div>
-      <h2 id="manual-title" class="section-title">Two ways to embed.</h2>
-      <div class="manual-grid">
-        <article><span class="index">A / ONE SCRIPT</span><h3>Drop it in.</h3><p>Paste the quick embed in the body of your page, right where you want the button. The event details travel in the script URL’s fragment, not to an event API.</p></article>
-        <article><span class="index">B / YOUR MARKUP</span><h3>Make it yours.</h3><p>Load the module once, then add a <code>&lt;cal-it&gt;</code> tag for each event. Match your site with CSS, host the files yourself, or put your own registration link in the menu.</p></article>
-      </div>
-      <article class="action-example" id="custom-actions" aria-labelledby="actions-title">
-        <div>
-          <span class="index">C / YOUR OWN LINKS</span>
-          <h3 id="actions-title">Give them a next step.</h3>
-          <p>Put a signup, ticket, or event-details link next to the calendar choices. Open the menu and try <strong>See studio details</strong>.</p>
-          <a class="textlink" href="https://github.com/oxhq/calit-now#add-your-own-actions">See the HTML for custom actions</a>
-        </div>
-        <div class="action-sample">
-          <p class="eyebrow quiet">Try it</p>
-          <cal-it title="Open studio night" start="2027-10-16" providers="google,ics" button="Studio options">
-            <a slot="actions" href="#studio-details">See studio details</a>
-          </cal-it>
-          <p id="studio-details" tabindex="-1"><strong>Open studio night</strong><br>Studio 04, Tijuana. A sample event, no signup required.</p>
-        </div>
-      </article>
-      <p class="copy-note"><strong>Saving makes a copy.</strong> If you change your event later, update the embed. Entries people already saved won't move automatically.</p>
-      <a class="textlink" href="https://github.com/oxhq/calit-now#readme">Read the documentation <span aria-hidden="true">↗</span></a>
+    </div></section>
+    <section class="guide shell" id="guide" aria-labelledby="guide-title">
+      <div class="section-heading"><h2 id="guide-title">From here to your site.</h2><a href="https://github.com/oxhq/calit-now#readme">Full documentation ↗</a></div>
+      <dl class="manual"><div><dt>Quick embed</dt><dd>Paste one script where you want the button. The date travels with the snippet; there’s no event API to set up.</dd></div><div><dt>HTML tag</dt><dd>Load the module once and add a <code>&lt;cal-it&gt;</code> tag for each event. Style it with CSS or host the files yourself.</dd></div><div><dt>Custom actions</dt><dd>Put a ticket, signup or details link inside the same menu. <a href="https://github.com/oxhq/calit-now#add-your-own-actions">See the markup</a>.</dd></div></dl>
+      <div class="custom-line"><div><h3>Try a menu with your own link.</h3><p>“See studio details” is supplied by the event host.</p><p id="example-note" tabindex="-1"><strong>Studio details:</strong> Studio 04, Tijuana. This is a sample event.</p></div><cal-it class="custom-demo" title="Open studio night" start="2027-10-16" providers="google,ics" button="Studio options"><a slot="actions" href="#example-note">See studio details</a></cal-it></div>
+      <p class="copy-note"><strong>Saving makes a copy.</strong> If you move an event, people who already saved it won’t automatically get the new time.</p>
     </section>
   </main>
-  <footer class="shell"><a class="wordmark" href="./">Calit<span>.now</span></a><span>Open-source calendar tools</span><a href="https://github.com/oxhq/calit-now">GitHub ↗</a></footer>
+  <footer><div class="shell"><strong>Calit.now</strong><p>An open-source calendar button.</p><a href="https://github.com/oxhq/calit-now">View on GitHub</a></div></footer>
 </body></html>
