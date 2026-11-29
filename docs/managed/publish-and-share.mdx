@@ -1,19 +1,25 @@
 ---
 title: "Publish and share"
-description: "Keep one live event URL without sending visitors through the Studio."
+description: "Publish one event, then share its link or embed it on your site."
 ---
 
-Managed is in preview. If you have preview access, create an event in Studio, check its timezone and dates, then select **Publish event**. Drafts have no public page. The public URL is not your Studio login URL.
+[Open Studio](https://app.calit.now) and choose **New event**. Enter the event's dates, its time zone, and any details guests should see. Select **Save draft** to keep it private or **Publish event** to create a public link.
 
-## Share the link or embed the button
+## Share the event
 
-- **Share → Event link:** copy the public event page. It carries an event-specific social preview with the title and scheduled time. Chat apps can hold onto older previews, even after the page itself changes.
-- **Share → Website button:** use **Calendar menu + Join event** to keep direct calendar options. The calendar choices save a copy; only **Join event** opens your public Calit page.
-- **Event page only:** use this embed variant to link directly to Calit without a dropdown.
-- **Self-hosted export:** use a standalone snapshot when your site shouldn't depend on Managed. It's independent of future changes and Managed counters.
+- **Share → Event link:** copy the link for chat, email, or social. The shared page has its own preview with event details. Some apps cache link previews even after the page changes.
+- **Share → Website button:** **Calendar menu + Join event** gives guests direct calendar options and a separate link to the event page. **Event page only** shows one link with no dropdown.
+- **Share → Public lineup:** use **List on public lineup** to include the event on a page alongside your other listed events. Unlisting doesn't make the direct event link private.
+- **Share → Self-hosted export:** copy HTML or download JSON to keep an independent snapshot. It won't receive future Managed updates or count activity.
 
-## After you publish
+Paste the Managed script once. It loads the event's data from Calit rather than embedding the date in your HTML. After an edit, reopen the page with the button to see the new details; an already-open tab may still show its last loaded version.
 
-Edit the event in Studio; the link stays the same. Visitors loading the page or embed get the updated event. Previously saved copies stay unchanged, [subscribers pick up edits on refresh](/managed/calendar-subscriptions), and [Google guests use the organizer's invitation](/managed/google-invitations).
+## Manage published events
 
-The **Activity** view distinguishes optional aggregate clicks from Google guests. A click on **Join event** is not a join or confirmed RSVP. Cancellation removes the live save/join options; people with an independent copy may need to delete it themselves.
+Edit or reschedule the same event in Studio to keep its public link. A guest's previously saved copy won't change. [Calendar subscriptions](/managed/calendar-subscriptions) refresh on the guest's calendar schedule, and [Google invitations](/managed/google-invitations) stay tied to the organizer's event.
+
+Choose **Cancel event** if the event won't happen. The shared link shows the cancellation instead of offering save or join actions. Removing a published event from Studio also leaves a cancellation behind for existing links. Guests who saved a separate copy may need to remove it themselves.
+
+## Understand activity
+
+Optional embed counters track aggregate button renders and action clicks, not people, calendar saves, or attendance. The invitation list is also not an RSVP count. Check responses in the organizer's Google Calendar.

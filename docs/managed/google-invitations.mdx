@@ -1,15 +1,35 @@
 ---
 title: "Google Calendar invitations"
-description: "Let visitors join the organizer's event instead of saving a detached copy."
+description: "Invite guests to the organizer's original event and send changes to that same invitation."
 ---
 
-A regular Google Calendar link opens an editor for a new event. Managed's **Join with Google** flow is different: it adds the visitor to the organizer's event as a guest.
+Connecting a calendar is optional. Calit can publish a page, embed, and subscription without it. **Signing in to Studio with Google** does not connect your organizer calendar.
 
-1. In Studio, connect your organizer account from **Settings → Calendar**.
-2. Configure Google participation for the event, publish, and check that it is **In sync with Google Calendar**.
-3. Open the public page in a separate browser profile. If the event can accept Google guests, the page shows **Join with Google**.
-4. The visitor explicitly chooses a Google account and completes the join flow. Google handles the invitation; the presence of a guest is not proof they accepted or will attend.
+## Set up an event
 
-When rescheduling, update the same event in Studio and check sync status before telling guests the new time. The Google invitation is linked to the organizer's event; independent Google, Outlook, Yahoo, or imported file copies are not.
+1. Open **Settings → Calendar** and choose **Connect Google Calendar**. Use the account that should own the event in Google.
+2. Publish the event in Studio. Open **Activity** and choose **Create in Google Calendar**.
+3. Wait for **In sync with Google Calendar** before inviting people.
 
-If the page does not offer the Join option, check that the event is published, configured for Google participation, and synced. In preview, Google may also restrict authorization to test accounts. If a chat app opens the page in its embedded browser and Google refuses to continue, open the public event link in the mobile browser and start again from the page.
+## Invite someone by email
+
+In **Activity → Invite guest**, enter the guest's address and choose **Send Google invitation**. Use the address where the guest wants to receive the invitation. It doesn't have to be a Gmail address. For example, send it to an Outlook address and have the guest accept from their invitation in Outlook. This is not the **Outlook** button in the calendar menu, which creates a separate copy.
+
+## Let guests join from the event page
+
+1. In **Activity**, choose **Allow guests to join with Google**.
+2. Share the public event link. The guest chooses **Join with Google**, picks their Google account, and selects **Confirm and join**.
+3. The guest checks their calendar or email and accepts the invitation. Calit verifies the guest's Google identity without requesting access to their calendar.
+
+An invitation is not a confirmed RSVP. Use the organizer's Google Calendar to check responses.
+
+## Reschedule or cancel
+
+Make the change on the same event in Studio. Calit updates the associated Google event or sends a cancellation through Google. Check the event's sync status; a save in Studio is not yet a confirmation from Google. Accepted invitations can reflect changes to the original event. How and when a change appears depends on the guest's calendar and settings.
+
+- **Google sync pending:** the change is saved in Calit. Wait for Google to confirm it.
+- **Google sync needs attention:** open the event and follow the displayed guidance. If you need to reconnect, use the same organizer account.
+- **Join with Google is missing:** confirm the event is published, synced, and public joining is enabled.
+- **The Google account chooser won't open:** open the event link in your regular browser rather than a chat app's built-in browser.
+
+[Compare invited guests, subscribers, and independent copies](/getting-started/calendar-behavior).

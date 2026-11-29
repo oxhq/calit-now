@@ -7,9 +7,9 @@
   "navigation": {"groups": [
     {"group": "Get started", "pages": ["index", "getting-started/quickstart", "getting-started/calendar-behavior"]},
     {"group": "Open-source button", "pages": ["oss/component", "oss/date-and-time", "oss/customize", "oss/headless-and-hosting"]},
-    {"group": "Managed preview", "pages": ["managed/publish-and-share", "managed/google-invitations", "managed/calendar-subscriptions"]},
+    {"group": "Managed Studio", "pages": ["managed/publish-and-share", "managed/google-invitations", "managed/calendar-subscriptions"]},
     {"group": "Help", "pages": ["help/troubleshooting"]}
   ]},
-  "navbar": {"primary": {"type": "button", "label": "Build a button", "href": "https://oxhq.github.io/calit-now/#generator"}},
+  "navbar": {"links": [{"label": "Open Studio", "href": "https://app.calit.now"}], "primary": {"type": "button", "label": "Build a button", "href": "https://oxhq.github.io/calit-now/#generator"}},
   "footer": {"socials": {"github": "https://github.com/oxhq/calit-now"}}
 }

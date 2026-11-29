@@ -3,7 +3,17 @@ title: "Headless JavaScript and self-hosting"
 description: "Generate calendar links and .ics files without the widget or Calit hosting."
 ---
 
-For a deploy you control, download the built assets once and serve them with a JavaScript MIME type from your own origin. Or build them with `npm ci && npm run build` from the [OSS repository](https://github.com/oxhq/calit-now). These are standalone assets; this guide doesn't assume a published npm package.
+## Install from npm
+
+```sh
+npm install @oxhq/calit-now
+```
+
+Import `@oxhq/calit-now` once in a browser entry point to register `<cal-it>`. For calendar links or iCalendar files without a DOM, use `@oxhq/calit-now/core`.
+
+## Self-host the scripts
+
+Download the built assets and serve them with a JavaScript MIME type from your own site. You can also build them with `npm ci && npm run build` from the [OSS repository](https://github.com/oxhq/calit-now).
 
 | File | Use |
 | --- | --- |
@@ -14,7 +24,7 @@ For a deploy you control, download the built assets once and serve them with a J
 ## Public functions
 
 ```js
-import { buildCalendarLinks, normalizeEvent, toICS } from './core.mjs';
+import { buildCalendarLinks, normalizeEvent, toICS } from '@oxhq/calit-now/core';
 
 const event = {
   title: 'Open studio',
@@ -26,7 +36,7 @@ const { google, outlook, yahoo } = buildCalendarLinks(event);
 const content = toICS(event);
 ```
 
-In Node, save the module as `core.mjs` or use an ES module project.
+If you downloaded the standalone file instead, change the import to its local path. In Node, use an ES module project or save the downloaded file as `core.mjs`.
 
 - `normalizeEvent(event)` returns `from` and `until` as epoch milliseconds, `allDay`, and the normalized metadata. Invalid input throws.
 - `buildCalendarLinks(event)` returns the three provider editor URLs; it does not make any network requests.

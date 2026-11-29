@@ -15,6 +15,8 @@ One snippet, no account, and nothing to run on your server.
 
 ## Quick start
 
+See the [documentation](docs/) for installation from npm, styling, and deciding between saving a copy, subscribing, and joining an event.
+
 [Fill out the generator](https://oxhq.github.io/calit-now/#generator), try the preview, and copy **Quick embed**. Paste it into the body of your page, where you want the button:
 
 ```html
