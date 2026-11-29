@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
+  "theme": "almond",
   "name": "Calit.now",
   "colors": {"primary": "#1241d2", "light": "#a5b9ff", "dark": "#1241d2"},
   "favicon": "/mark.svg",
@@ -11,5 +11,12 @@
     {"group": "Help", "pages": ["help/troubleshooting"]}
   ]},
   "navbar": {"links": [{"label": "Open Studio", "href": "https://app.calit.now"}], "primary": {"type": "button", "label": "Build a button", "href": "https://oxhq.github.io/calit-now/#generator"}},
-  "footer": {"socials": {"github": "https://github.com/oxhq/calit-now"}}
+  "footer": {
+    "socials": {
+      "github": "https://github.com/oxhq/calit-now"
+    }
+  },
+  "icons": {
+    "library": "lucide"
+  }
 }
