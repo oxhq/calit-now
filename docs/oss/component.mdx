@@ -26,7 +26,13 @@ Load the module once and put an element anywhere you want a button:
 | `lang` | No | English by default; Spanish via `es` or `es-MX`. |
 | `button` | No | Overrides the trigger label, not the provider labels. |
 | `providers` | No | Ordered list; default `google,outlook,yahoo,ics`. An empty value omits built-in providers. |
-| `uid` | No | Identity written to the iCalendar file; not an event URL or sync token. |
+| `uid` | No | Stable identity written to the iCalendar file; not an event URL or sync token. |
+| `sequence` | No | Nonnegative integer revision. Requires `uid`; increase it after each edit. |
+| `last-modified` | No | ISO timestamp with an explicit offset, such as `2027-04-09T18:00:00Z`. |
+| `url` | No | Absolute HTTP(S) URL of the event's canonical page. |
+| `status` | No | iCalendar status: `CONFIRMED`, `TENTATIVE`, or `CANCELLED`. Cancellation requires `uid` and a positive `sequence`. |
+
+These fields affect the .ics file, not the provider links. To expose only a cancellation file, set `providers="ics"`. A download is not a subscription.
 
 All attributes can be set in the quick embed fragment. Change attributes on an existing element to change its future links and downloads. An already-saved event remains an independent copy.
 

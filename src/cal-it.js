@@ -8,6 +8,10 @@ export const attributes = Object.freeze([
   "location",
   "description",
   "uid",
+  "sequence",
+  "last-modified",
+  "url",
+  "status",
   "lang",
   "providers",
   "button",
@@ -24,14 +28,14 @@ const copy = {
     group: "Choose a calendar",
     options: "Choose an option",
     ics: "Download .ics",
-    invalid: "Check this event’s dates and title.",
+    invalid: "Check this event’s dates or calendar details.",
   },
   es: {
     action: "Agregar al calendario",
     group: "Elige un calendario",
     options: "Elige una opción",
     ics: "Descargar .ics",
-    invalid: "Revisa las fechas y el título del evento.",
+    invalid: "Revisa las fechas y el título u otros datos del evento.",
   },
 };
 const css = `
@@ -195,6 +199,16 @@ if (!customElements.get("cal-it")) {
               ];
         if ((!providers.length && !custom.length) || providers.some((p) => !choices.includes(p)))
           throw new RangeError("Invalid providers");
+        const sequence = data.sequence;
+        const ics = providers.includes("ics")
+          ? toICS({
+              ...data,
+              sequence:
+                sequence === undefined ? undefined
+                  : /^\d+$/.test(sequence) ? Number(sequence) : NaN,
+              lastModified: data["last-modified"],
+            })
+          : undefined;
         for (const provider of providers) {
           const link = part(document.createElement("a"), "option");
           link.textContent = names[provider] || t.ics;
@@ -203,7 +217,7 @@ if (!customElements.get("cal-it")) {
             link.href = "#";
             link.addEventListener("click", () => {
               this.#download ??= URL.createObjectURL(
-                new Blob([toICS(data)], {
+                new Blob([ics], {
                   type: "text/calendar;charset=utf-8",
                 }),
               );

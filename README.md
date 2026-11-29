@@ -78,6 +78,10 @@ These names work as HTML attributes or in the quick embed's URL fragment.
 | `button` | Your own button label. The menu keeps the selected language. |
 | `providers` | Comma-separated choices in the order you want. Default: `google,outlook,yahoo,ics`. |
 | `uid` | Optional iCalendar identity like `talk-17@example.org`. Not a hosted event ID. |
+| `sequence` | Optional nonnegative iCalendar revision. Requires an explicit `uid`. |
+| `last-modified` | Optional ISO timestamp with an explicit offset, for iCalendar. |
+| `url` | Optional canonical HTTP(S) URL written to the iCalendar file. |
+| `status` | iCalendar status: `CONFIRMED` (default), `TENTATIVE`, or `CANCELLED`. Cancellation requires a `uid` and positive `sequence`. |
 
 - **One day:** use `start="2027-04-10"` and leave out `end`.
 - **Several days:** `end` is exclusive. April 10 through April 12 is `start="2027-04-10" end="2027-04-13"`. The generator handles this for you: choose April 12 as the last day.
@@ -103,7 +107,7 @@ Parts: `button`, `menu`, `option`, `error`. The picker works with Tab, Enter or 
 
 ## Host it yourself
 
-Download the standalone [HTML component](https://oxhq.github.io/calit-now/dist/cal-it.js), [quick embed](https://oxhq.github.io/calit-now/dist/cal-it.embed.js), or [headless module](https://oxhq.github.io/calit-now/dist/core.js) and serve it from your own site. Change the script URL in your snippet; keep the attributes or fragment. The demo's URLs follow the latest build, so keep a copy if you need to pin a version.
+Download the standalone [HTML component](https://oxhq.github.io/calit-now/dist/cal-it.js), [quick embed](https://oxhq.github.io/calit-now/dist/cal-it.embed.js), or [headless module](https://oxhq.github.io/calit-now/dist/core.js) and serve it from your own site. Change the script URL in your snippet; keep the attributes or fragment. The demo's URLs follow the latest build. In production, pin an exact npm release or serve its files from your own versioned path.
 
 Want to generate links or `.ics` files without rendering a button? The headless module works without a DOM. In Node, use an ES module project or save it as `core.mjs`.
 
@@ -115,7 +119,7 @@ const { google, outlook, yahoo } = buildCalendarLinks(event);
 const calendarFile = toICS(event);
 ```
 
-Calendar links open the provider's event editor; they don't write the event directly. Give a file a `uid` if it should retain its identity across edits. Otherwise Calit derives one from the content. How imports with the same UID are treated depends on the calendar app.
+Calendar links open the provider's event editor; they don't write the event directly. To export revisions, keep the same explicit `uid` and increase `sequence` when the event changes. Without a UID, the fallback is derived from event content and may change on edit. Neither reimporting a file nor using a provider link subscribes the visitor to changes; what happens on reimport depends on the calendar app.
 
 ## Examples and development
 

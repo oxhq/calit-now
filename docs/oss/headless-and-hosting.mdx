@@ -30,6 +30,9 @@ const event = {
   title: 'Open studio',
   start: '2027-04-10',
   uid: 'open-studio-2027@example.org',
+  sequence: 1,
+  lastModified: '2027-04-09T18:00:00Z',
+  url: 'https://example.org/open-studio',
 };
 const normalized = normalizeEvent(event);
 const { google, outlook, yahoo } = buildCalendarLinks(event);
@@ -40,6 +43,6 @@ If you downloaded the standalone file instead, change the import to its local pa
 
 - `normalizeEvent(event)` returns `from` and `until` as epoch milliseconds, `allDay`, and the normalized metadata. Invalid input throws.
 - `buildCalendarLinks(event)` returns the three provider editor URLs; it does not make any network requests.
-- `toICS(event, { now })` returns iCalendar text. The optional `now` is a Date to control the export timestamp in tests. Supply a stable `uid` to identify the same event across exports; reimport behavior depends on the calendar app.
+- `toICS(event, { now })` returns iCalendar text. Supply a stable `uid` and increase the optional integer `sequence` to identify revisions across exports. Use `status: "CANCELLED"` with the same UID and a higher sequence for a cancellation file. If present, `lastModified` is used for both LAST-MODIFIED and DTSTAMP; otherwise `now` controls DTSTAMP. An import does not start a subscription, and reimport behavior depends on the calendar app.
 
-GitHub Pages demo URLs follow the current build. For reproducibility, keep your own release copy and keep its filename versioned. You can build and validate examples with `npm test`; the browser suite is `npm run test:browser` after installing Chromium as described in the repository.
+GitHub Pages demo URLs follow the current build. For reproducibility, pin an exact npm version or serve that release’s assets from your own versioned path. You can build and validate examples with `npm test`; the browser suite is `npm run test:browser` after installing Chromium as described in the repository.

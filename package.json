@@ -1,7 +1,6 @@
 {
   "name": "@oxhq/calit-now",
-  "version": "0.1.0",
-  "private": true,
+  "version": "0.1.1",
   "description": "A free, self-hostable add-to-calendar Web Component and quick embed.",
   "license": "MIT",
   "type": "module",
@@ -11,8 +10,14 @@
     "url": "https://github.com/oxhq/calit-now.git"
   },
   "exports": {
-    ".": "./dist/cal-it.js",
-    "./core": "./dist/core.js",
+    ".": {
+      "types": "./dist/cal-it.d.ts",
+      "default": "./dist/cal-it.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "default": "./dist/core.js"
+    },
     "./embed": "./dist/cal-it.embed.js"
   },
   "files": [
@@ -34,5 +39,9 @@
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright-core": "1.65.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

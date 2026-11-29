@@ -35,6 +35,10 @@ const embed = (title) =>
     start: "2026-12-03",
     lang: "es",
     ignored: "ignored",
+    uid: "event@example.org",
+    sequence: "0",
+    "last-modified": "2026-11-27T15:00:00-08:00",
+    url: "https://example.org/events/3",
   });
 const [host, origin] = await listen((req, res) => {
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
@@ -103,13 +107,34 @@ try {
     await two.getByRole("button").getAttribute("aria-expanded"),
     "false",
   );
-  await three.getByRole("button").click();
-  const downloaded = page.waitForEvent("download");
-  await three.getByRole("link", { name: /\.ics/i }).click();
-  const stream = await (await downloaded).createReadStream();
-  const chunks = [];
-  for await (const chunk of stream) chunks.push(chunk);
-  assert.match(Buffer.concat(chunks).toString("utf8"), /SUMMARY:Tres 🗓\r\n/);
+  async function downloadICS(widget) {
+    await widget.getByRole("button").click();
+    const downloaded = page.waitForEvent("download");
+    await widget.getByRole("link", { name: /\.ics/i }).click();
+    const stream = await (await downloaded).createReadStream();
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    return Buffer.concat(chunks).toString("utf8");
+  }
+  const original = await downloadICS(three);
+  assert.match(original, /SUMMARY:Tres 🗓\r\n/);
+  assert.match(original, /UID:event@example.org\r\n/);
+  assert.match(original, /SEQUENCE:0\r\n/);
+  assert.match(original, /LAST-MODIFIED:20261127T230000Z\r\n/);
+  assert.ok(original.includes("URL:https://example.org/events/3\r\n"));
+  await three.evaluate((el) => {
+    el.setAttribute("providers", "ics");
+    el.setAttribute("start", "2026-12-04");
+    el.setAttribute("sequence", "1");
+    el.setAttribute("status", "CANCELLED");
+  });
+  const cancelled = await downloadICS(three);
+  assert.match(cancelled, /UID:event@example.org\r\n/);
+  assert.match(cancelled, /SEQUENCE:1\r\n/);
+  assert.match(cancelled, /DTSTART;VALUE=DATE:20261204\r\n/);
+  assert.match(cancelled, /STATUS:CANCELLED\r\n/);
+  await three.evaluate((el) => el.setAttribute("sequence", "1e2"));
+  assert.equal(await three.getByRole("button").isDisabled(), true);
   await one.evaluate((el) => {
     el.setAttribute("title", "Updated");
     el.setAttribute("providers", "ics,yahoo");

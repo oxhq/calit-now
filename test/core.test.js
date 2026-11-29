@@ -92,3 +92,49 @@ test("RFC 5545 output preserves literal text, stable identity, CRLF and octet fo
     toICS(event).match(/^UID:.+$/m)[0],
   );
 });
+
+test("iCalendar revisions and cancellations keep the caller's event identity", () => {
+  const uid = "talk@example.org";
+  const url = "https://example.org/events/talk?view=public&lang=en";
+  const original = toICS({ ...event, uid, sequence: 0, url });
+  const edited = toICS({
+    ...event, uid, url, sequence: 1,
+    start: "2026-12-03T18:00",
+    lastModified: "2026-11-28T15:30:00-08:00",
+  });
+  const cancelled = toICS({
+    ...event, uid, url, sequence: 2, status: "CANCELLED",
+    start: "2026-12-03T18:00",
+  });
+  for (const file of [original, edited, cancelled]) {
+    assert.ok(file.includes("UID:talk@example.org\r\n"));
+    assert.ok(file.includes("URL:" + url + "\r\n"));
+  }
+  assert.match(original, /SEQUENCE:0\r\n/);
+  assert.match(edited, /DTSTART:20261204T020000Z\r\n/);
+  assert.match(edited, /SEQUENCE:1\r\n/);
+  assert.match(edited, /LAST-MODIFIED:20261128T233000Z\r\n/);
+  assert.match(edited, /DTSTAMP:20261128T233000Z\r\n/);
+  assert.match(cancelled, /SEQUENCE:2\r\n/);
+  assert.match(cancelled, /STATUS:CANCELLED\r\n/);
+  assert.doesNotMatch(toICS(event), /^(SEQUENCE|LAST-MODIFIED|URL):/m);
+});
+
+test("invalid iCalendar metadata is rejected without affecting provider links", () => {
+  for (const patch of [
+    { uid: "", sequence: 1 },
+    { uid: " ", status: "CANCELLED" },
+    { status: "CANCELLED", sequence: 0 },
+    { sequence: -1 }, { sequence: 1.5 }, { sequence: 2147483648 },
+    { sequence: "1e3" }, { sequence: "" }, { sequence: null },
+    { status: "DELETED" },
+    { lastModified: "2026-11-28T15:30:00" },
+    { lastModified: "0001-01-01T00:00:00+01:00" },
+    { url: "/relative" }, { url: "javascript:alert(1)" },
+    { url: "https://example.org/\r\nSTATUS:CANCELLED" },
+  ]) {
+    const e = { ...event, uid: "talk@example.org", ...patch };
+    assert.throws(() => toICS(e));
+    assert.deepEqual(buildCalendarLinks(e), buildCalendarLinks(event));
+  }
+});

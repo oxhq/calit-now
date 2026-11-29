@@ -6,6 +6,13 @@ export interface CalendarEventInput {
   location?: string;
   description?: string;
   uid?: string;
+  /** iCalendar revision; requires an explicit stable uid. */
+  sequence?: number;
+  /** ISO timestamp with an explicit UTC offset. */
+  lastModified?: string;
+  /** Absolute HTTP(S) URL for the canonical event. */
+  url?: string;
+  status?: "CONFIRMED" | "TENTATIVE" | "CANCELLED";
 }
 
 export interface NormalizedEvent {

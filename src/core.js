@@ -196,6 +196,28 @@ function fallbackId(e) {
 
 export function toICS(event, { now = new Date() } = {}) {
   const e = normalizeEvent(event);
+  const { sequence, lastModified, url, status = "CONFIRMED" } = event;
+  const uid = e.uid.trim() ? e.uid : "";
+  if (
+    sequence !== undefined &&
+    (!uid || !Number.isInteger(sequence) || sequence < 0 || sequence > 2147483647)
+  ) throw new RangeError("SEQUENCE must be an integer from 0 to 2147483647 and requires a stable uid");
+  if (!["CONFIRMED", "TENTATIVE", "CANCELLED"].includes(status))
+    throw new RangeError("Invalid iCalendar status");
+  if (status === "CANCELLED" && (!uid || !(sequence > 0)))
+    throw new RangeError("Cancellation requires a stable uid and positive sequence");
+  const modified =
+    lastModified === undefined ? undefined : basic(instant(lastModified));
+  if (modified && (modified.startsWith("0000") || !/^\d{8}T\d{6}Z$/.test(modified)))
+    throw new RangeError("LAST-MODIFIED is outside the supported years");
+  let canonical;
+  if (url !== undefined) {
+    if (typeof url !== "string" || !/^https?:\/\//i.test(url) || /[\s\x00-\x1f\x7f]/.test(url))
+      throw new RangeError("Expected an absolute HTTP(S) event URL");
+    canonical = new URL(url);
+    if (!canonical.hostname || canonical.username || canonical.password)
+      throw new RangeError("Expected a public event URL without credentials");
+  }
   const format = e.allDay
     ? (stamp) => iso(stamp).slice(0, 10).replace(/-/g, "")
     : basic;
@@ -205,14 +227,17 @@ export function toICS(event, { now = new Date() } = {}) {
     "VERSION:2.0",
     "PRODID:-//Calit.now//EN",
     "BEGIN:VEVENT",
-    "UID:" + escapeText(e.uid || fallbackId(e)),
-    "DTSTAMP:" + basic(Math.floor(now.getTime() / 1000) * 1000),
+    "UID:" + escapeText(uid || fallbackId(e)),
+    "DTSTAMP:" + (modified ?? basic(Math.floor(now.getTime() / 1000) * 1000)),
+    ...(sequence === undefined ? [] : ["SEQUENCE:" + sequence]),
+    ...(modified === undefined ? [] : ["LAST-MODIFIED:" + modified]),
+    ...(canonical ? ["URL:" + canonical.href] : []),
     "DTSTART" + type + ":" + format(e.from),
     "DTEND" + type + ":" + format(e.until),
     "SUMMARY:" + escapeText(e.title),
     "DESCRIPTION:" + escapeText(e.description),
     "LOCATION:" + escapeText(e.location),
-    "STATUS:CONFIRMED",
+    "STATUS:" + status,
     "END:VEVENT",
     "END:VCALENDAR",
     "",
