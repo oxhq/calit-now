@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1749df">
+<title>Calit.now · Event links and calendar invitations</title>
+<meta name="description" content="Publish one event link, send calendar invitations and keep guests in the loop when plans change. Start with Calit Studio, the Events API or a free calendar button.">
+<link rel="canonical" href="https://calit.now/"><meta property="og:url" content="https://calit.now/"><meta property="og:type" content="website"><meta property="og:site_name" content="Calit.now">
+<meta property="og:title" content="Change the plan. Keep the link."><meta property="og:description" content="Event links for hosts. Calendar invitations for developers."><meta property="og:image" content="https://calit.now/assets/share.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:alt" content="Calit.now: Change the plan. Keep the link."><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="/assets/calit-mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/BarlowSemiCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/main.css"><script src="/assets/landing.js" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="shell top">
+  <a class="logo" href="/" aria-label="Calit.now home"><img src="/assets/calit-mark.svg" width="32" height="32" alt=""><span>calit<span class="dotnow">.now</span></span></a>
+  <nav aria-label="Main"><a class="wide-link" href="#use-calit">Ways to use Calit</a><a class="wide-link" href="#developers">Developers</a><a class="wide-link" href="https://docs.calit.now/">Docs</a><a class="signin" href="https://app.calit.now/login">Sign in <span aria-hidden="true">↗</span></a><button hidden type="button" class="theme" aria-label="Switch color mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg></button></nav>
+</div></header>
+<main id="main">
+<section class="shell hero" aria-labelledby="hero-title">
+  <div class="intro"><p class="eyebrow"><span class="rule"></span> Calendar publishing &amp; invitations</p>
+    <h1 id="hero-title">Change the plan.<br><em>Keep the link.</em></h1>
+    <p class="lede">Publish an event once. When the date changes, update the page everyone already has. Need a response? Send a calendar invitation instead.</p>
+    <div class="actions"><a class="cta" href="https://app.calit.now/register">Create an account <span aria-hidden="true">→</span></a><a class="textlink" href="#developers">Explore the API <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <figure class="proof" aria-labelledby="proof-title">
+    <figcaption class="proof-head" id="proof-title"><span class="lamp"></span>Event preview <span class="proof-label">Example</span></figcaption>
+    <div class="sheet" data-stage="moved">
+      <div class="binding" aria-hidden="true"><i></i><i></i></div>
+      <div class="sheet-body" aria-live="polite" aria-atomic="true">
+        <div class="date"><span>JUN 2027</span><b id="day">18</b><span id="weekday">FRIDAY</span></div>
+        <div class="agenda"><span class="status" id="status">Rescheduled</span><h2>Open studio<br>night</h2><p id="slot">6:00 PM · Tijuana</p></div>
+      </div>
+      <div class="sheet-stub"><span class="link-glyph" aria-hidden="true">↗</span><span aria-label="Same sample event URL">/e/7e4a…</span><span class="rev" id="revision">REV 02</span></div>
+    </div>
+    <div class="stages" role="group" aria-label="Preview event changes" hidden><button type="button" data-step="created" aria-pressed="false">Create</button><button type="button" data-step="moved" aria-pressed="true">Reschedule</button><button type="button" data-step="cancelled" aria-pressed="false">Cancel</button></div>
+  </figure>
+</section>
+<section class="paper-rule" id="use-calit" aria-labelledby="ways-title"><div class="shell ways">
+  <div class="ways-intro"><p class="eyebrow"><span class="rule"></span> Choose your format</p><h2 id="ways-title">What should<br><em>stay in sync?</em></h2></div>
+  <dl class="formats">
+    <div><dt>Just a date</dt><dd><p>Give visitors a free <strong>Add to calendar</strong> button. They save a personal copy. No account required, and later edits won’t change their copy.</p><a class="textlink" href="https://oxhq.github.io/calit-now/#generator">Build a button <span aria-hidden="true">↗</span></a></dd></div>
+    <div><dt>A public event page</dt><dd><p>Publish in <strong>Calit Studio</strong> and share one link. The page shows your latest edits. Guests who subscribe in their calendar get updates on that calendar’s refresh schedule.</p><a class="textlink" href="https://app.calit.now/register">Start with Studio <span aria-hidden="true">→</span></a></dd></div>
+    <div><dt>A guest’s invitation</dt><dd><p>Invite, reschedule or cancel with the <strong>Events API</strong>. Guests can RSVP in Google Calendar or Outlook without granting your app access to their calendar.</p><a class="textlink" href="#developers">Try the sandbox <span aria-hidden="true">↓</span></a></dd></div>
+  </dl></div></section>
+<section class="devband" id="developers" aria-labelledby="dev-title"><div class="shell devgrid">
+  <div><p class="eyebrow"><span class="rule"></span> For developers</p><h2 id="dev-title">Your first invite,<br><em>without the send.</em></h2><p class="dev-copy">Create a test key, send a sample event and inspect the invitation in your private sandbox mailbox. No DNS setup or real recipient needed.</p><div class="actions"><a class="cta light" href="https://docs.calit.now/">Read the docs <span aria-hidden="true">↗</span></a></div><p class="live-note"><strong>Going live?</strong> Real invitations require an approved project. A test key never sends this example to an inbox.</p></div>
+  <figure class="codepane"><figcaption><span class="lamp"></span> Create an event <span>Sample request body</span></figcaption>
+  <p class="endpoint"><b>POST</b> /v1/events</p><pre tabindex="0" aria-label="Sample sandbox event JSON"><code>{
+  "summary": <i>"Open studio night"</i>,
+  "start": <i>"2027-06-17T18:00:00-07:00"</i>,
+  "end": <i>"2027-06-17T20:00:00-07:00"</i>,
+  "timezone": <i>"America/Tijuana"</i>,
+  "attendees": [{
+    "email": <i>"guest@example.test"</i>,
+    "rsvp": <b>true</b>
+  }]
+}</code></pre>
+  <div class="codefoot">Use a test key and an <code>Idempotency-Key</code> header.</div></figure>
+</div></section></main>
+<footer><div class="shell foot"><a class="logo" href="/" aria-label="Calit.now home"><img src="/assets/calit-mark.svg" width="28" height="28" alt=""><span>calit<span class="dotnow">.now</span></span></a>
+<nav aria-label="Footer"><a href="https://oxhq.github.io/calit-now/#generator">Button generator</a><a href="https://github.com/oxhq/calit-now">GitHub</a><a href="https://docs.calit.now/">Docs</a><a href="https://app.calit.now/terms">Terms</a><a href="https://app.calit.now/privacy">Privacy</a></nav></div></footer>
+</body></html>
