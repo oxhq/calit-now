@@ -1,0 +1,15 @@
+---
+title: "Limits and availability"
+description: "Know what is available without an account, in Sandbox, and with approved Live access."
+---
+
+| Surface | What you can do |
+| --- | --- |
+| Open-source button | Build, embed, or self-host a calendar button without a Calit account or API key. |
+| Studio | After verification, publish and share events. Invitation sending is separate and requires Live access for Studio. |
+| Events API Sandbox | Create test keys and work with example recipients ending in `.test` or `.invalid`. Captured mail is private; external delivery is not part of ordinary Sandbox operation. |
+| Live Events | Only approved projects can send. Your access determines which surfaces, senders, and recipients are available. |
+
+An Events API event accepts up to 50 attendees. Raw message previews and downloads expire after 24 hours. Account, event, and mutation limits apply during beta. Wait or follow the response's `Retry-After` when you hit a temporary rate limit. Do not interpret a technical cap as a paid-plan allowance.
+
+No account or key automatically enables real sends. Sandbox and Live have separate credentials and data. Direct iCloud invitation compatibility, general-purpose Live mail, and public Live self-service are not part of this beta.

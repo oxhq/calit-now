@@ -10,9 +10,11 @@ description: "Find the likely cause and a check you can run before changing your
 | A day is missing from an all-day event | The end date is exclusive. Use the day after the last intended date. |
 | The button doesn't show an RSVP action | Use the HTML component and add an action slot. Quick embed settings don't include HTML. |
 | The link opened Google but nothing was added | A provider editor creates an independent copy only after the visitor saves it. |
-| An existing calendar entry still shows old details | Check whether it is a one-time copy, subscription, or Google guest invitation. Each updates differently. |
-| No Join with Google | Check publication, organizer connection, and sync. Don't use a one-time save to test the guest path. |
+| An existing calendar entry still shows old details | Check whether it is a one-time copy, subscription, or calendar invitation. Each updates differently. |
+| I can publish but cannot send invitations | Check [Live invitation access](/managed/calendar-invitations). Publishing and Sandbox keys don’t enable real email. |
+| A Sandbox message did not arrive in email | Open **Developers → Calendar test inbox**. Ordinary Sandbox invitations are captured there, not sent. |
+| The API says the event revision is stale | Read the event again, check its current revision, and use a new idempotency key for the corrected edit. |
 | A chat preview shows the old title or date | Open the public page first. If the page is correct, the app may still be showing its cached preview. |
-| A public page is missing | Use the published event URL from Share; drafts don't resolve publicly and cancelled pages no longer offer join/save actions. |
+| A public page is missing | Use the published event URL from Share; drafts don't resolve publicly and cancelled pages no longer offer calendar actions. |
 
 For an OSS bug, share a minimal snippet with dummy event data, your browser, expected result, and observed result in [the GitHub repository](https://github.com/oxhq/calit-now/issues). Do not include OAuth credentials, private event links, or invitation data.

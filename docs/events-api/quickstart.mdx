@@ -1,0 +1,51 @@
+---
+title: "Events API quickstart"
+description: "Create a Sandbox invitation, inspect the capture, and retry safely."
+---
+
+The Events API uses a project API key. Start in Sandbox: ordinary test invitations are captured privately, not sent to real inboxes. If you haven't signed up yet, [create and verify an account](/getting-started/beta).
+
+## 1. Create a Sandbox key
+
+In [Developers → API keys](https://app.calit.now/developers?tab=keys), enter a name and create a test key. Copy the secret once into your password manager or secret store. Put it in your shell as `CALIT_API_KEY`; don't put it in browser code, a shared URL, or source control. If you lose the secret, make a replacement and revoke the old key.
+
+## 2. Create an event
+
+The following example uses a reserved address and illustrative dates. Replace the start and end together as needed. Use RFC 3339 timestamps with offsets that match the IANA time zone at those instants.
+
+```bash
+CALIT_BASE_URL=https://app.calit.now
+curl --fail-with-body -sS "$CALIT_BASE_URL/v1/events" \
+  -H "Authorization: Bearer $CALIT_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: first-sandbox-event-01" \
+  -d '{
+    "summary": "Design review",
+    "start": "2027-04-15T16:00:00Z",
+    "end": "2027-04-15T16:30:00Z",
+    "timezone": "UTC",
+    "attendees": [{"email": "guest@example.test", "rsvp": true}]
+  }'
+```
+
+A `201` confirms the event was created. Keep `data.id`, `data.revision`, and `operation_id`. With an account Sandbox key, the delivery is captured. It does not reach the recipient's inbox.
+
+## 3. Inspect the message
+
+Open [Developers → Calendar test inbox](https://app.calit.now/developers?tab=inbox) and open the capture. Switch between **Calendar source** and **Raw email**, or download `.ics` and `.eml`. Raw captures are available for 24 hours. You can also inspect the operation:
+
+```bash
+curl --fail-with-body -sS "$CALIT_BASE_URL/v1/operations/$OPERATION_ID" \
+  -H "Authorization: Bearer $CALIT_API_KEY"
+```
+
+Set `OPERATION_ID` to the value returned by the create request. To run create, update, replay, and cancel together, use **Developers → API keys → API quickstarts → Events API → Copy example**.
+
+## 4. Update, replay, or cancel
+
+- Read the latest event with `GET /v1/events/{id}`.
+- To change the time, send `PATCH /v1/events/{id}` with new dates, the current `expected_revision`, and a new idempotency key for that edit.
+- If a response is lost, retry the same method, URL, body, and idempotency key. An identical retry returns the original operation, not a second invitation. A fresh key with a stale revision returns `409`; read the event before trying again.
+- To cancel, send `POST /v1/events/{id}/cancel` with the current `expected_revision` and a new idempotency key for the cancellation.
+
+[Events API reference](/events-api/reference) · [Webhooks](/events-api/webhooks) · [Live invitation access](/managed/calendar-invitations)

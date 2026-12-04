@@ -2,15 +2,70 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
   "name": "Calit.now",
-  "colors": {"primary": "#1241d2", "light": "#a5b9ff", "dark": "#1241d2"},
+  "colors": {
+    "primary": "#1241d2",
+    "light": "#a5b9ff",
+    "dark": "#1241d2"
+  },
   "favicon": "/mark.svg",
-  "navigation": {"groups": [
-    {"group": "Get started", "pages": ["index", "getting-started/quickstart", "getting-started/calendar-behavior"]},
-    {"group": "Open-source button", "pages": ["oss/component", "oss/date-and-time", "oss/customize", "oss/headless-and-hosting"]},
-    {"group": "Managed Studio", "pages": ["managed/publish-and-share", "managed/google-invitations", "managed/calendar-subscriptions"]},
-    {"group": "Help", "pages": ["help/troubleshooting"]}
-  ]},
-  "navbar": {"links": [{"label": "Open Studio", "href": "https://app.calit.now"}], "primary": {"type": "button", "label": "Build a button", "href": "https://oxhq.github.io/calit-now/#generator"}},
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get started",
+        "pages": [
+          "index",
+          "getting-started/beta",
+          "getting-started/calendar-behavior",
+          "getting-started/limits",
+          "getting-started/quickstart"
+        ]
+      },
+      {
+        "group": "Open-source button",
+        "pages": [
+          "oss/component",
+          "oss/date-and-time",
+          "oss/customize",
+          "oss/headless-and-hosting"
+        ]
+      },
+      {
+        "group": "Studio",
+        "pages": [
+          "managed/publish-and-share",
+          "managed/calendar-invitations",
+          "managed/calendar-subscriptions"
+        ]
+      },
+      {
+        "group": "Events API",
+        "pages": [
+          "events-api/quickstart",
+          "events-api/reference",
+        "events-api/webhooks"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "help/troubleshooting"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Open Studio",
+        "href": "https://app.calit.now"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Build a button",
+      "href": "https://oxhq.github.io/calit-now/#generator"
+    }
+  },
   "footer": {
     "socials": {
       "github": "https://github.com/oxhq/calit-now"
@@ -18,5 +73,11 @@
   },
   "icons": {
     "library": "lucide"
-  }
+  },
+  "redirects": [
+    {
+      "source": "/managed/google-invitations",
+      "destination": "/managed/calendar-invitations"
+    }
+  ]
 }

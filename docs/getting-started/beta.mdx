@@ -1,0 +1,29 @@
+---
+title: "Start with Calit Beta"
+description: "Create an account, publish your first event, and try the calendar invitation workflow."
+---
+
+## Create and verify your account
+
+1. Go to [Create account](https://app.calit.now/register), enter your name, email, and password, and select **Create account**.
+2. Open the verification email from Calit and follow the link. If it doesn't arrive, check spam or select **Resend verification email** on the verification screen.
+3. [Open Studio](https://app.calit.now/dashboard) and choose **Events**. You don't have to connect a Google or Outlook calendar to publish an event.
+
+## Publish your first event
+
+Choose **New event**. Enter a title, start and end, and the event's time zone. Choose **Save draft** to keep it private or **Publish event** to create a shareable page. In **Share**, copy the event link and open it in another browser window to see what a visitor sees.
+
+[Publish and share](/managed/publish-and-share) explains embeds and subscriptions. Sharing a page is not the same as sending a calendar invitation.
+
+## Try invitations before sending real mail
+
+1. Go to **Developers → API keys** and create a named Sandbox key. Save the secret if you'll call the API from your application; Calit shows it only once.
+2. Open **Developers → Event console → Sandbox**. If you have more than one key, you can use **Active Sandbox API key** to switch. You don't need to paste the secret into the console.
+3. Create a test event with an address such as `guest@example.test`. You can edit or cancel the same event to see the resulting messages.
+4. Open **Calendar test inbox** to inspect the capture. No email was sent to an external mailbox.
+
+To run the same kind of test from your application, use the [Events API quickstart](/events-api/quickstart).
+
+## Send real invitations
+
+Sandbox and Live are separate. Signing up and creating a Sandbox key do not enable real sends. [Check what Live access includes](/managed/calendar-invitations) before trying real recipients. You can publish and share without Live access.

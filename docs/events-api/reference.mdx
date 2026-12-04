@@ -1,0 +1,29 @@
+---
+title: "Events API reference"
+description: "Read the Events endpoints, authentication model, and delivery states."
+---
+
+Base URL: `https://app.calit.now/v1`. Send the API secret in `Authorization: Bearer …`. API keys are scoped to a project and environment. All event mutations require an `Idempotency-Key`; editing an existing event also needs its current `expected_revision`.
+
+| Method | Route under `/v1` | Purpose |
+| --- | --- | --- |
+| POST | `/events` | Create an event and one delivery per attendee. |
+| GET | `/events/{id}` | Read the event, revision, guest RSVP status, and latest deliveries. |
+| PATCH | `/events/{id}` | Edit dates or details. This doesn't replace the attendee list. |
+| POST | `/events/{id}/attendees` | Add a guest using the current revision. |
+| DELETE | `/events/{id}/attendees/{email}?expected_revision=N` | Remove one guest and create a targeted cancellation; URL-encode the email path segment. |
+| POST | `/events/{id}/cancel` | Cancel for active guests; provide the current revision. |
+| GET | `/operations/{id}` | Inspect outcomes per attendee for a specific operation. |
+| GET | `/deliveries/{id}/raw-mime` | Inspect the compiled files for an authorized delivery. Requires a key with raw access and an unexpired artifact. |
+| POST | `/sandbox/deliveries/{id}/simulate` | Simulate delivery feedback without sending email. |
+
+Live sending and any real-inbox test are restricted to approved access. Ordinary Sandbox mutations accept example recipients ending in `.test` or `.invalid`. The same event ID is used when editing or cancelling an invitation. The Events API does not require calendar OAuth.
+
+## Interpret the response
+
+- `request_id` identifies one HTTP request. `operation_id` identifies the mutation and stays the same across an identical replay.
+- `captured` identifies an internal message. Simulating an outcome does not change what happened in a real mailbox.
+- `queued`, provider acceptance, delivery to the destination server, and RSVP are different observations. Use the operation audit for transport and the event for guest responses.
+- `429` indicates a limit. Follow `Retry-After` when provided; don't keep retrying a rejected operation in a tight loop.
+
+[API quickstart](/events-api/quickstart) · [Beta limits](/getting-started/limits)

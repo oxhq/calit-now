@@ -1,0 +1,23 @@
+---
+title: "Calendar invitations"
+description: "Understand who can send real invitations, what changes reach guests, and where to find RSVPs."
+---
+
+A calendar invitation is different from a public event link or a downloaded calendar file. When your project is enabled for Live invitations, Calit sends a standard calendar invitation by email. Neither the organizer nor the guest has to grant Calit access to their calendar.
+
+## Check your Live access
+
+Live invitation sending is available only for approved beta projects. The enabled surfaces and allowed recipients may differ by project. A new account can try Sandbox but does not automatically get Live sending or a Live key.
+
+- **Studio:** On a published event, open **Guests**. If the form is available, enter the allowed addresses, select **Review invitation**, and confirm the recipients in the dialog. If invitations are not enabled, share the event link or try the Sandbox console.
+- **API:** Go to **Developers → Event console → Live** and check whether Live is available. If your project has the **Live API setup**, follow its approved recipient and sender settings and use a Live key. A Sandbox event can't be promoted to Live; create a new event with the Live credentials. A Live key is not usable in the Sandbox editor.
+
+## Change an invitation or check a reply
+
+Edit or cancel the same event instead of creating another copy. A guest's app decides how it displays updates and whether to ask again after a time change. Watch **Delivery** and **RSVP** separately in Studio; API integrations can read the event and its operation audit.
+
+- **Accepted by the mail provider** means the provider accepted the request to send.
+- **Delivered** means the destination email server accepted the message, not that it reached the inbox.
+- **Accepted, tentative, or declined RSVP** records a guest response Calit received for the invitation. It does not follow from delivery alone.
+
+For beta, start with Gmail/Google Calendar or Outlook. Direct iCloud invitations are not supported in the beta; share the event page or use a [calendar subscription](/managed/calendar-subscriptions) where appropriate. Don't use a subscription as the sole way to notify guests of an urgent time change.

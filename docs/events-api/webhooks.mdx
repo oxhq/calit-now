@@ -1,0 +1,19 @@
+---
+title: "Webhooks"
+description: "Receive RSVP and supported delivery updates at a signed HTTPS endpoint."
+---
+
+If webhooks are enabled for your project, open **Developers → Webhooks** and select **Sandbox** or **Live**. They use separate endpoints and signing secrets.
+
+1. Enter your public HTTPS endpoint and select **Save endpoint**. Copy the signing secret when shown and store it on your server. It cannot be read back.
+2. Select **Enable delivery** when your receiver is ready.
+3. In Sandbox, create an event with **Request RSVP** turned on for an attendee, then return to **Simulate an RSVP**, choose the event, attendee, and response, and select **Simulate response**.
+4. Open **Recent delivery attempts** to check the response. A successful webhook indicates that your receiver acknowledged the notification. It does not indicate that a guest got an email. Sandbox RSVP simulation sends no calendar email.
+
+## Verify and process a notification
+
+Use a [Standard Webhooks verifier](https://www.standardwebhooks.com/) with your secret and the original request body. Calit sends `Webhook-Id`, `Webhook-Timestamp`, and `Webhook-Signature`. Verify before parsing or acting on the payload, and reject stale or invalid signatures. Store each accepted `Webhook-Id` to deduplicate retries. Return an HTTP `2xx` after saving or safely queuing the update.
+
+RSVP notifications use `event.rsvp.updated`. The `change_version` lets you ignore older notifications for the same event, attendee, and environment. A callback can be retried or arrive out of order. Where available, delivery notifications include `delivery.delivered`, `delivery.bounced`, `delivery.complained`, and `delivery.uncertain`. A simulated outcome isn't a real inbox delivery.
+
+Replacing an endpoint or rotating its secret disables delivery. Install the new secret in your receiver and explicitly re-enable before relying on future notifications.
