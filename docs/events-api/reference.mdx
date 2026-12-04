@@ -3,7 +3,7 @@ title: "Events API reference"
 description: "Read the Events endpoints, authentication model, and delivery states."
 ---
 
-Base URL: `https://app.calit.now/v1`. Send the API secret in `Authorization: Bearer …`. API keys are scoped to a project and environment. All event mutations require an `Idempotency-Key`; editing an existing event also needs its current `expected_revision`.
+Base URL: `https://api.calit.now/v1`. Send the API secret in `Authorization: Bearer …`. API keys are scoped to a project and environment. These endpoints do not use your Studio session. A missing or invalid key on a protected endpoint returns a JSON `401`, not a login redirect. All event mutations require an `Idempotency-Key`; editing an existing event also needs its current `expected_revision`.
 
 | Method | Route under `/v1` | Purpose |
 | --- | --- | --- |
@@ -19,11 +19,89 @@ Base URL: `https://app.calit.now/v1`. Send the API secret in `Authorization: Bea
 
 Live sending and any real-inbox test are restricted to approved access. Ordinary Sandbox mutations accept example recipients ending in `.test` or `.invalid`. The same event ID is used when editing or cancelling an invitation. The Events API does not require calendar OAuth.
 
+## Example mutation bodies
+
+Use the event's current revision when you send each request, and a different idempotency key for each distinct mutation.
+
+**Add an attendee · `POST /v1/events/{id}/attendees`**
+
+```json
+{"expected_revision": 1, "attendee": {"email": "second-guest@example.test", "rsvp": true}}
+```
+
+**Move an event · `PATCH /v1/events/{id}`**
+
+```json
+{"expected_revision": 2, "start": "2027-04-16T16:00:00Z", "end": "2027-04-16T16:30:00Z"}
+```
+
+The example assumes the event time zone is UTC. When using a named time zone that observes daylight saving time, calculate the offset for each new timestamp. An offset mismatch or nonexistent local time returns `422`.
+
+**Cancel · `POST /v1/events/{id}/cancel`**
+
+```json
+{"expected_revision": 3, "reason": "The review is no longer needed."}
+```
+
+## Errors
+
+Use the HTTP status and `error.code`; `field`, `suggestion`, and `current_revision` can be null.
+
+**409 · Revision conflict**
+
+```json
+{
+  "request_id": "req_example",
+  "error": {
+    "code": "revision_conflict",
+    "message": "The event revision is stale. Retrieve the event before trying again.",
+    "field": "expected_revision",
+    "suggestion": null,
+    "current_revision": 3
+  }
+}
+```
+
+**422 · Time zone offset mismatch**
+
+For a January timestamp using `America/Tijuana` with offset `-07:00`, the API can suggest the correct offset:
+
+```json
+{
+  "request_id": "req_example",
+  "error": {
+    "code": "timezone_offset_mismatch",
+    "message": "The offset does not match this local time in the specified zone.",
+    "field": "start",
+    "suggestion": "2027-01-15T16:00:00-08:00",
+    "current_revision": null
+  }
+}
+```
+
 ## Interpret the response
 
 - `request_id` identifies one HTTP request. `operation_id` identifies the mutation and stays the same across an identical replay.
 - `captured` identifies an internal message. Simulating an outcome does not change what happened in a real mailbox.
 - `queued`, provider acceptance, delivery to the destination server, and RSVP are different observations. Use the operation audit for transport and the event for guest responses.
 - `429` indicates a limit. Follow `Retry-After` when provided; don't keep retrying a rejected operation in a tight loop.
+
+### Delivery status values
+
+| Status | What it means |
+| --- | --- |
+| `queued` | Waiting for a transport attempt. |
+| `captured` | Stored in the private Sandbox inbox, not sent. |
+| `in_flight` | An attempt is in progress. |
+| `superseded` | A newer revision replaced this delivery. |
+| `accepted` | The sending provider accepted the message. |
+| `delivered` | The destination server accepted it, or delivery was simulated in Sandbox. |
+| `bounced` | Delivery was rejected or returned. |
+| `complained` | A complaint was reported. |
+| `suppressed` | Calit intentionally skipped sending to that recipient. |
+| `uncertain` | The provider outcome could not yet be confirmed. |
+| `failed` | The attempt did not complete successfully. |
+
+For Sandbox simulations, check `simulated_at` and `provider_status` rather than treating `delivered` as real inbox delivery.
 
 [API quickstart](/events-api/quickstart) · [Beta limits](/getting-started/limits)

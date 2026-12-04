@@ -14,7 +14,7 @@ In [Developers → API keys](https://app.calit.now/developers?tab=keys), enter a
 The following example uses a reserved address and illustrative dates. Replace the start and end together as needed. Use RFC 3339 timestamps with offsets that match the IANA time zone at those instants.
 
 ```bash
-CALIT_BASE_URL=https://app.calit.now
+CALIT_BASE_URL=https://api.calit.now
 curl --fail-with-body -sS "$CALIT_BASE_URL/v1/events" \
   -H "Authorization: Bearer $CALIT_API_KEY" \
   -H "Content-Type: application/json" \
@@ -28,7 +28,7 @@ curl --fail-with-body -sS "$CALIT_BASE_URL/v1/events" \
   }'
 ```
 
-A `201` confirms the event was created. Keep `data.id`, `data.revision`, and `operation_id`. With an account Sandbox key, the delivery is captured. It does not reach the recipient's inbox.
+A `201` confirms the event was created. Keep `data.id`, `data.revision`, and `operation_id`. With an account Sandbox key, the delivery is captured. It does not reach the recipient's inbox. Use addresses ending in `.test` or `.invalid`; `example.com` is not accepted by the Sandbox.
 
 ## 3. Inspect the message
 
@@ -44,7 +44,7 @@ Set `OPERATION_ID` to the value returned by the create request. To run create, u
 ## 4. Update, replay, or cancel
 
 - Read the latest event with `GET /v1/events/{id}`.
-- To change the time, send `PATCH /v1/events/{id}` with new dates, the current `expected_revision`, and a new idempotency key for that edit.
+- To change the time, send `PATCH /v1/events/{id}` with new dates, the current `expected_revision`, and a new idempotency key for that edit. If the new date crosses a daylight-saving change, compute the offsets for the new start and end; do not reuse the old offsets.
 - If a response is lost, retry the same method, URL, body, and idempotency key. An identical retry returns the original operation, not a second invitation. A fresh key with a stale revision returns `409`; read the event before trying again.
 - To cancel, send `POST /v1/events/{id}/cancel` with the current `expected_revision` and a new idempotency key for the cancellation.
 
