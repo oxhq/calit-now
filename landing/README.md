@@ -21,10 +21,16 @@ node landing/check.mjs
 node landing/social.mjs
 ```
 
-## Cloudflare Pages settings (when ready to publish)
+## Deploy an update
 
-Use the existing `oxhq/calit-now` repository. Set the project root to the repository root, framework preset **None**, build command **exit 0**, and build output **landing/public**. There are no bindings or secret variables. The top-level 404 document intentionally prevents unknown routes from masquerading as the homepage.
+The `calit-now` project on Cloudflare Pages uses **Direct Upload**, not a GitHub integration. Publish only `landing/public/` to its production deployment. There is no build or runtime configuration. From a clean, reviewed commit, a Cloudflare-authenticated operator can run:
 
-Test the generated Pages preview before assigning the apex. Attach only `calit.now` through the project's **Custom domains** screen; leave `app`, `api`, `docs`, existing mail records and the GitHub Pages generator independent. If `www` should also resolve, it needs its own approved domain/redirect. Do not point the entire zone, wildcard, or mail traffic at this site. See [Cloudflare's static HTML guide](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
+```sh
+npx wrangler pages deploy landing/public --project-name calit-now --branch main
+```
+
+Alternatively upload a ZIP of the *contents* of `landing/public/` (with `index.html` at the archive root) in **Create deployment → Production**. Do not include the repository, scripts or environment files. Pages hosts the same production deployment at `calit-now.pages.dev` and `calit.now`.
+
+Only the apex is attached to this Pages project. Leave `app`, `api`, `docs`, existing mail records and the GitHub Pages generator independent. See [Cloudflare's Direct Upload guide](https://developers.cloudflare.com/pages/get-started/direct-upload/) and [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
 
 After deployment verify the homepage, a missing URL (actual HTTP 404), the social preview image, app registration/sign-in, documentation and the button generator. Add Terms and Privacy links only after the legal pages are approved, enabled, and verified on the production app. Linking the app domain is not a production host cutover.
