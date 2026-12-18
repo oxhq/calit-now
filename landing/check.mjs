@@ -19,6 +19,11 @@ for (const width of [320,390,768,1024,1440]) for (const colorScheme of ['light',
  const response = await page.goto(origin); assert.equal(response.status(),200); await page.evaluate(() => document.fonts.ready);
  assert.equal(await page.locator('main h1').textContent(),'Change the plan.Keep the link.');
  assert.equal(await page.locator('main').count(),1);
+ assert.equal(await page.locator('a[href="https://app.calit.now/pricing"]').count(),4);
+ assert.equal(await page.locator('a[href="/privacy"]').count(),1);
+ assert.equal(await page.locator('a[href="/terms"]').count(),1);
+ assert.match(await page.locator('#plans-title').innerText(),/Free to publish/);
+ assert.match(await page.locator('.plan-strip').innerText(),/Sending real invitations requires separate Live access/);
  assert.ok(await page.evaluate(()=>document.fonts.check('800 100px Barlow')));
  const overflowing = await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(n=>n.getClientRects().length && n.getBoundingClientRect().right > innerWidth + 1).map(n=>n.tagName+'.'+n.className));
  assert.deepEqual(overflowing,[],width+'px: '+overflowing.join(', '));

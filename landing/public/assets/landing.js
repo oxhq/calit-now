@@ -27,14 +27,16 @@ const states = {
   cancelled: ['18', 'FRIDAY', 'Cancelled', 'No longer scheduled', 'REV 03']
 };
 const controls = document.querySelector('.stages');
-const buttons = [...controls.querySelectorAll('button')];
-const fields = ['day', 'weekday', 'status', 'slot', 'revision'].map(id => document.getElementById(id));
-for (const button of buttons) button.addEventListener('click', () => {
-  const stage = button.dataset.step;
-  if (!states[stage]) return;
-  for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
-  document.querySelector('.sheet').dataset.stage = stage;
-  fields.forEach((node, index) => { node.textContent = states[stage][index]; });
-});
-controls.hidden = false;
-document.querySelector('.proof-label').textContent = 'Interactive example';
+if (controls) {
+  const buttons = [...controls.querySelectorAll('button')];
+  const fields = ['day', 'weekday', 'status', 'slot', 'revision'].map(id => document.getElementById(id));
+  for (const button of buttons) button.addEventListener('click', () => {
+    const stage = button.dataset.step;
+    if (!states[stage]) return;
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    document.querySelector('.sheet').dataset.stage = stage;
+    fields.forEach((node, index) => { node.textContent = states[stage][index]; });
+  });
+  controls.hidden = false;
+  document.querySelector('.proof-label').textContent = 'Interactive example';
+}

@@ -1,6 +1,6 @@
 # Calit.now public homepage
 
-This directory serves the marketing homepage on `calit.now`. The deployable artifact is **only `landing/public/`**. It has no build, API calls, database, cookies or remote asset dependencies. The event preview is illustrative; it does not send mail. JavaScript only enables the example controls and appearance preference.
+The marketing site and canonical legal pages live at `calit.now`. The example never sends email. The deployable artifact contains the static files under `landing/public` and two HTML documents rendered from the reviewed templates in `landing/legal`. Publish the generated directory as a whole. Direct Upload replaces the production site, so uploading only `landing/public` would remove the legal pages.
 
 The account and product stay on `app.calit.now` and the documentation stays on `docs.calit.now`. The open-source generator and its embed distribution remain on GitHub Pages, built from `site/` by the existing workflow.
 
@@ -23,14 +23,13 @@ node landing/social.mjs
 
 ## Deploy an update
 
-The `calit-now` project on Cloudflare Pages uses **Direct Upload**, not a GitHub integration. Publish only `landing/public/` to its production deployment. There is no build or runtime configuration. From a clean, reviewed commit, a Cloudflare-authenticated operator can run:
+The `calit-now` Cloudflare Pages project uses [Direct Upload](https://developers.cloudflare.com/pages/get-started/direct-upload/). A Git push alone does not update the root site. Use Python 3.10+ with `markdown-it-py==4.0.0` and a fresh output directory outside the checkout.
+
+Use a dedicated publication file outside Git with `CALIT_LEGAL_PUBLISHED=true`, `CALIT_LEGAL_OPERATOR`, `CALIT_LEGAL_ADDRESS`, `CALIT_LEGAL_EFFECTIVE_DATE` (YYYY-MM-DD) and `CALIT_LEGAL_CONTACT_EMAIL`. These are the only publication details the build needs. The rendered contact details are public. Keep the file and generated pages out of source control.
 
 ```sh
-npx wrangler pages deploy landing/public --project-name calit-now --branch main
+python landing/build.py --config "$LEGAL_CONFIG" --out "$SITE_OUTPUT"
+npx wrangler pages deploy "$SITE_OUTPUT" --project-name calit-now --branch main
 ```
 
-Alternatively upload a ZIP of the *contents* of `landing/public/` (with `index.html` at the archive root) in **Create deployment → Production**. Do not include the repository, scripts or environment files. Pages hosts the same production deployment at `calit-now.pages.dev` and `calit.now`.
-
-Only the apex is attached to this Pages project. Leave `app`, `api`, `docs`, existing mail records and the GitHub Pages generator independent. See [Cloudflare's Direct Upload guide](https://developers.cloudflare.com/pages/get-started/direct-upload/) and [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
-
-After deployment verify the homepage, a missing URL (actual HTTP 404), the social preview image, app registration/sign-in, documentation and the button generator. Add Terms and Privacy links only after the legal pages are approved, enabled, and verified on the production app. Linking the app domain is not a production host cutover.
+Review the production homepage, mobile navigation, pricing links, missing URLs, legal pages at `/terms` and `/privacy`, and the social image after deployment. The application, API, docs, mail records and GitHub Pages generator run separately.
