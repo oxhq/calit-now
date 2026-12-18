@@ -1,14 +1,14 @@
 ---
 title: "Limits and availability"
-description: "Know what is available without an account, in Sandbox, and with approved Live access."
+description: "Know what is available without an account, in Sandbox, and after Live setup."
 ---
 
 | Surface | What you can do |
 | --- | --- |
 | Open-source button | Build, embed, or self-host a calendar button without a Calit account or API key. |
-| Studio | After verification, publish and share events. Invitation sending is separate and requires Live access for Studio. |
+| Studio | After verification, publish and share events. Verified workspaces can use Live invitations after workspace setup and sender checks pass. |
 | Events API Sandbox | Create test keys and work with example recipients ending in `.test` or `.invalid`. Captured mail is private; external delivery is not part of ordinary Sandbox operation. |
-| Live Events | Only approved projects can send. Your access determines which surfaces, senders, and recipients are available. |
+| Live Events | Verified Free and Pro workspaces can complete Live setup. Sender checks, recipient safeguards and rate limits still apply. |
 
 ## Hosted Studio plans
 
@@ -26,8 +26,10 @@ A program counts as active when it contains a published session. Only the first 
 
 ## Can my workspace send invitations?
 
-Both plans require separate Live access. On a published Studio event, open **Guests**. If you see an invitation form, check the allowed recipients before sending. If you see **Start invitation setup** or **Retry Live setup**, follow that prompt and check the status again. If invitations are unavailable, you can still share the event link, offer subscriptions or try the Sandbox test inbox.
+You can set up invitations on Free or Pro without requesting access. Calit starts setup when you verify your email. If you verified before self-service opened, publish an event, open **Guests** and select **Start invitation setup**. If setup needs another attempt, select **Retry Live setup**.
 
-An Events API event accepts up to 50 attendees. This is a per-event limit. The monthly plan allowance, hourly limits and new sender safeguards also apply. On a temporary rate limit, wait until the response's `Retry-After` time.
+When the invitation form appears, review the recipients before sending. While setup is pending, you can still share the event link, offer subscriptions or try the Sandbox test inbox.
+
+An Events API event can have up to 200 attendees. Studio lets you review up to 50 addresses per batch. Monthly allowances, hourly limits and new sender safeguards also apply. On a temporary rate limit, wait until the response's `Retry-After` time.
 
 [Read the Live invitation guide](/managed/calendar-invitations) for the differences between Sandbox and Live. Direct iCloud invitations and general-purpose Live email are outside this beta. Raw message previews and downloads expire after 24 hours.
