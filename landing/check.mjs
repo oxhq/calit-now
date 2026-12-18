@@ -23,7 +23,7 @@ for (const width of [320,390,768,1024,1440]) for (const colorScheme of ['light',
  assert.equal(await page.locator('a[href="/privacy"]').count(),1);
  assert.equal(await page.locator('a[href="/terms"]').count(),1);
  assert.match(await page.locator('#plans-title').innerText(),/Free to publish/);
- assert.match(await page.locator('.plan-strip').innerText(),/Sending real invitations requires separate Live access/);
+ assert.match(await page.locator('.plan-strip').innerText(),/set up calendar invitations on Free/);
  assert.ok(await page.evaluate(()=>document.fonts.check('800 100px Barlow')));
  const overflowing = await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(n=>n.getClientRects().length && n.getBoundingClientRect().right > innerWidth + 1).map(n=>n.tagName+'.'+n.className));
  assert.deepEqual(overflowing,[],width+'px: '+overflowing.join(', '));
