@@ -20,6 +20,7 @@ for (const width of [320,390,768,1024,1440]) for (const colorScheme of ['light',
  assert.equal(await page.locator('main h1').textContent(),'Change the plan.Keep the link.');
  assert.equal(await page.locator('main').count(),1);
  assert.equal(await page.locator('a[href="https://app.calit.now/pricing"]').count(),4);
+assert.equal(await page.locator('a[href="https://docs.calit.now/getting-started/availability"]').count(),1);
  assert.equal(await page.locator('a[href="/privacy"]').count(),1);
  assert.equal(await page.locator('a[href="/terms"]').count(),1);
  assert.match(await page.locator('#plans-title').innerText(),/Free to publish/);
