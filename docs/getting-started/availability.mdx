@@ -1,0 +1,41 @@
+---
+title: "What is live"
+description: "Current availability, limits, pilots and intentional exclusions in Calit Beta."
+---
+
+This page is the current product boundary for the beta. A capability can exist in the source while remaining a pilot or requiring a separate operator setting. If a page elsewhere describes an older rollout, use this page and the linked user guide for current customer behavior.
+
+## Available to verified Free workspaces
+
+- Create private drafts and publish stable event pages.
+- Edit, reschedule and cancel an event while keeping its public URL.
+- Offer calendar downloads, subscriptions and public lineups.
+- Embed a public lineup with month, week or schedule views.
+- Invite guests after Live sender setup, within recipient safeguards and rate limits.
+- See delivery and RSVP status, prepare a manual change follow-up and reassign a guest.
+- Create a program, import a schedule, add people individually, set capacity and manage waitlists.
+- Use the Events API Sandbox with reserved `.test` or `.invalid` recipients.
+
+The standard Free allowance is 10 new publications, 50 direct invitations and one active program per UTC month. A Studio batch can review up to 50 addresses. An API event can contain up to 200 attendees.
+
+## Pro by request
+
+Pro raises the allowance to 100 new publications, 500 direct invitations and 10 active programs. It adds bulk roster imports, repeat sessions, program cloning and hiding Calit attribution on published event pages. Complimentary Pro is manually reviewed and does not create a charge.
+
+[Request Pro access](https://app.calit.now/pricing/pro) · [Compare limits](limits)
+
+## Pilot or separately configured
+
+- **Booking** is a capture-only pilot. It accepts synthetic recipients and does not send a real invitation.
+- **Automatic change reminders** require the reminder service. Manual follow-up is the beta default.
+- **Paid Pro** is optional billing pilot infrastructure. No subscription starts from a Pro request.
+- **Webhooks, custom domains and sender-domain changes** require project configuration and operational review.
+- **Generated SDKs** are available as source artifacts. Registry publication is not promised by this release.
+
+## Outside this beta
+
+Direct iCloud invitations, generic-purpose transactional Mail, Google Calendar account connection, background calendar synchronization and “Join with Google” are not available. A public event link or subscription is the fallback when a guest does not receive an invitation.
+
+## Evidence and roadmap
+
+The event-driven recovery path is live. A synthetic queue wake was verified in production and the app and database return to sleep when idle. The remaining production proof is a controlled invitation → RSVP → reschedule → RSVP → cancellation round trip through a real Gmail or Outlook calendar. See [Calendar invitations](/managed/calendar-invitations) and [Beta onboarding](/getting-started/beta).
