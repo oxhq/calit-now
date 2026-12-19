@@ -1,0 +1,22 @@
+---
+title: "Check an iCalendar file"
+description: "Inspect common calendar problems locally before sharing an invitation or download."
+---
+
+Open [Calendar check](https://app.calit.now/calendar-check) to inspect an `.ics` file in your browser. The checker does not upload the file or fetch an external URL. It reports common field, date, timezone and line-folding problems so you can correct a file before sending it.
+
+## What to check
+
+- Every event has a stable `UID`, `DTSTART` and `DTEND` or an all-day `DTSTART` with an exclusive `DTEND`.
+- Timed values include a valid UTC offset or `Z`, and the `TZID` agrees with the intended local time.
+- All-day `DTEND` is the day after the final included date.
+- `METHOD`, `STATUS`, `SEQUENCE` and `DTSTAMP` agree with whether the file is an invitation, update or cancellation.
+- Escaped text, CRLF line endings and folded long lines are valid iCalendar syntax.
+
+The checker is a diagnostic. A green result does not prove that a provider will display every field or accept a mailbox delivery. A calendar copy is independent from a subscription and from a direct invitation. Use [Calendar behavior](/getting-started/calendar-behavior) to choose the right delivery model.
+
+## Test an invitation workflow
+
+For a Calit invitation, inspect the message in **Developers → Calendar test inbox** when using Sandbox. For a real Live invitation, check **Delivery** and **RSVP** separately. Provider acceptance is not inbox placement, and inbox placement is not a guest reply.
+
+[Open the checker](https://app.calit.now/calendar-check) · [Calendar behavior](/getting-started/calendar-behavior) · [Events API reference](/events-api/reference)

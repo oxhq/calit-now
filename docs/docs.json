@@ -59,6 +59,7 @@
       {
         "group": "Help",
         "pages": [
+          "help/calendar-check",
           "help/troubleshooting"
         ]
       }

@@ -9,6 +9,7 @@
 - **Organizer workflows:** [programs and waitlists](managed/programs-and-schedules.mdx), [change follow-up](managed/change-follow-up.mdx), [lineup embeds](managed/calendar-embeds.mdx) and [Smart Links](managed/smart-links.mdx).
 - **Developer release:** [SDKs and integrations](events-api/sdk-release.mdx) explains source releases and server-only setup.
 - **Changelog:** [recent changes](changelog.mdx) records the current beta boundary.
+- **Calendar diagnostics:** [check an iCalendar file](help/calendar-check.mdx) before sharing an invitation or download.
 - **Develop with Events:** [quickstart](events-api/quickstart.mdx), [API reference](events-api/reference.mdx).
 
 [Try the button generator](https://oxhq.github.io/calit-now/#generator) · [Open Studio](https://app.calit.now) · [Compare hosted plans](https://app.calit.now/pricing)
