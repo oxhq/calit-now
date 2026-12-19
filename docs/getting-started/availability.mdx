@@ -3,7 +3,7 @@ title: "What is live"
 description: "Current availability, limits, pilots and intentional exclusions in Calit Beta."
 ---
 
-This page is the current product boundary for the beta. A capability can exist in the source while remaining a pilot or requiring a separate operator setting. If a page elsewhere describes an older rollout, use this page and the linked user guide for current customer behavior.
+This page is the current product boundary for the beta. If a page elsewhere describes an older rollout, use this page and the linked user guide for current customer behavior.
 
 ## Available to verified Free workspaces
 
@@ -16,21 +16,21 @@ This page is the current product boundary for the beta. A capability can exist i
 - Create a program, import a schedule, add people individually, set capacity and manage waitlists.
 - Use the Events API Sandbox with reserved `.test` or `.invalid` recipients.
 
-The standard Free allowance is 10 new publications, 50 direct invitations and one active program per UTC month. A Studio batch can review up to 50 addresses. An API event can contain up to 200 attendees.
+The standard Free allowance is 10 new publications and 50 direct invitations per UTC month, plus one active program at a time. A Studio batch can review up to 50 addresses. An API event can contain up to 200 attendees.
 
 ## Pro by request
 
-Pro raises the allowance to 100 new publications, 500 direct invitations and 10 active programs. It adds bulk roster imports, repeat sessions, program cloning and hiding Calit attribution on published event pages. Complimentary Pro is manually reviewed and does not create a charge.
+Pro raises the allowance to 100 new publications and 500 direct invitations per UTC month, and allows 10 active programs at a time. It adds bulk roster imports, repeat sessions, program cloning, automatic change reminders and hiding Calit attribution on published event pages. Complimentary Pro is manually reviewed and does not create a charge.
 
 [Request Pro access](https://app.calit.now/pricing/pro) · [Compare limits](limits)
 
 ## Pilot or separately configured
 
 - **Booking** is a capture-only pilot. It accepts synthetic recipients and does not send a real invitation.
-- **Automatic change reminders** require the reminder service. Manual follow-up is the beta default.
-- **Paid Pro** is optional billing pilot infrastructure. No subscription starts from a Pro request.
+- **Automatic change reminders** are a Pro capability. Choose one reminder at least 30 minutes before the event; delivery safeguards still apply.
+- **Paid Pro subscriptions** are not available in this beta. A complimentary Pro request never starts a subscription or charge.
 - **Webhooks, custom domains and sender-domain changes** require project configuration and operational review.
-- **Generated SDKs** are available as source artifacts. Registry publication is not promised by this release.
+- **Generated SDKs** are available from the [Calit Events source repository](https://github.com/oxhq/calit-events). Check its release notes for package-registry availability.
 
 ## Outside this beta
 
@@ -38,4 +38,4 @@ Direct iCloud invitations, generic-purpose transactional Mail, Google Calendar a
 
 ## Evidence and roadmap
 
-The event-driven recovery path is live. A synthetic queue wake was verified in production and the app and database return to sleep when idle. The remaining production proof is a controlled invitation → RSVP → reschedule → RSVP → cancellation round trip through a real Gmail or Outlook calendar. See [Calendar invitations](/managed/calendar-invitations) and [Beta onboarding](/getting-started/beta).
+The event-driven recovery path is live. Automatic change reminders wake from a durable event at the selected 30-minute deadline, and the app and database return to sleep when idle. See [Calendar invitations](/managed/calendar-invitations), [Change follow-up](/managed/change-follow-up) and [Beta onboarding](/getting-started/beta).
