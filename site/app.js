@@ -11,6 +11,7 @@ const end = byId('end');
 const previewSlot = byId('preview-button');
 const code = byId('code');
 const copy = byId('copy');
+const studioDraft = byId('studio-draft');
 let mode = 'quick';
 let current = null;
 let storedHours = ['18:00', '20:00'];
@@ -58,6 +59,18 @@ function presentSnippet() {
     : 'Load the module once. Repeat just the <cal-it> tag for additional events.';
   code.textContent = current ? snippet(current) : 'Fix the event details above to generate a snippet.';
   copy.disabled = !current;
+  studioDraft.hidden = !current;
+  if (current) {
+    const normalized = normalizeEvent(current);
+    const params = new URLSearchParams({
+      title: current.title,
+      timezone: current.timezone || 'UTC',
+      start: current.timezone ? normalized.from : current.start,
+      end: current.timezone ? normalized.to : current.end,
+    });
+    for (const key of ['location', 'description']) if (current[key]) params.set(key, current[key]);
+    studioDraft.href = 'https://app.calit.now/start-event#button?' + params.toString();
+  } else studioDraft.removeAttribute('href');
   byId('copy-status').textContent = '';
 }
 function render() {
