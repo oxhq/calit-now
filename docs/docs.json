@@ -35,6 +35,10 @@
         "group": "Studio",
         "pages": [
           "managed/publish-and-share",
+          "managed/programs-and-schedules",
+          "managed/change-follow-up",
+          "managed/calendar-embeds",
+          "managed/smart-links",
           "managed/calendar-invitations",
           "managed/calendar-subscriptions"
         ]
@@ -44,8 +48,13 @@
         "pages": [
           "events-api/quickstart",
           "events-api/reference",
-        "events-api/webhooks"
+          "events-api/webhooks",
+          "events-api/sdk-release"
         ]
+      },
+      {
+        "group": "Product",
+        "pages": ["changelog"]
       },
       {
         "group": "Help",

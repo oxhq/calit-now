@@ -1,0 +1,22 @@
+---
+title: "Calendar lineup embeds"
+description: "Place a public lineup on your own site without exposing guest data."
+---
+
+Publish events in Studio, list them on a public lineup, then choose **Share → Calendar embed**. The embed shows active listed events and lets visitors open the event page or save a calendar copy. Mounting the widget never sends an invitation.
+
+```html
+<script async src="https://app.calit.now/calendar-embed.js"
+  data-lineup="YOUR-PUBLIC-LINEUP-ID"
+  data-view="month"
+  data-theme="auto"
+  data-accent="#1448cb"></script>
+```
+
+`month`, `week` and `schedule` are supported views. The widget uses a schedule view below 540 pixels when no view is specified. The event page and `.ics` download remain available if the optional script fails to load.
+
+The public projection contains event title, dates, time zone, location, invitation availability and the event link. It omits owner data, guest addresses, replies, descriptions and private meeting links. The endpoint uses `no-store` caching and does not require a Studio session.
+
+Unlisting removes the event from the lineup. It does not make an existing direct event link private. A visitor can save a copy or subscribe to the lineup's calendar. Existing saved copies do not update automatically.
+
+[Publish and share](/managed/publish-and-share) · [Calendar subscriptions](/managed/calendar-subscriptions) · [Open-source button](/getting-started/quickstart)

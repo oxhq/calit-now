@@ -1,0 +1,24 @@
+---
+title: "Change follow-up"
+description: "See who needs help after a schedule change and prepare a clear response."
+---
+
+Delivery, RSVP and change acknowledgment answer different questions. A delivered email does not prove a guest replied. An RSVP does not prove attendance. A change acknowledgment confirms that a guest opened the private follow-up and chose to accept or reject the new details.
+
+## Review the impact
+
+After changing an event's time, time zone or location, open **Guests** and choose **Needs change acknowledgment**. The change dashboard separates people who received an invitation, people with a personal calendar copy and people who still need help. It also shows available alternative sessions when reassignment can resolve a conflict.
+
+Before sending, check the old and new details and the recipient. A prepared follow-up is a draft and does not dispatch mail. Manual follow-up is included on Free and Pro.
+
+## Guest response
+
+The private link offers **Acknowledge change** and **Reject change**. Opening the link has no side effects. A response records the guest's choice and stops an opted-in automatic follow-up for that guest. Treat the link like a password and do not paste it into a public page.
+
+## Automatic reminders
+
+Automatic change reminders require the separate reminder service. The public beta keeps that service disabled while event-driven delivery is being validated. Use manual follow-up today. Do not describe the reminder as sent until the guest's delivery status confirms the handoff.
+
+API clients can prepare one follow-up with `POST /v1/publications/{id}/acknowledgments/prepare`. It requires the current publication sequence, selected guest and an idempotency key. Preparing a message never sends it.
+
+[Calendar invitations](/managed/calendar-invitations) · [Publish and share](/managed/publish-and-share)

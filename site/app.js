@@ -1,5 +1,6 @@
 import './dist/cal-it.js';
 import { normalizeEvent } from './dist/core.js';
+import { studioDraftHref } from './handoff.js';
 
 // The snippet is pasted into someone else's website, never relative to this page.
 const assets = 'https://oxhq.github.io/calit-now/dist/';
@@ -62,14 +63,7 @@ function presentSnippet() {
   studioDraft.hidden = !current;
   if (current) {
     const normalized = normalizeEvent(current);
-    const params = new URLSearchParams({
-      title: current.title,
-      timezone: current.timezone || 'UTC',
-      start: current.timezone ? normalized.from : current.start,
-      end: current.timezone ? normalized.to : current.end,
-    });
-    for (const key of ['location', 'description']) if (current[key]) params.set(key, current[key]);
-    studioDraft.href = 'https://app.calit.now/start-event#button?' + params.toString();
+    studioDraft.href = studioDraftHref(current, normalized);
   } else studioDraft.removeAttribute('href');
   byId('copy-status').textContent = '';
 }

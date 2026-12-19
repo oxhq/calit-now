@@ -6,6 +6,9 @@
 - **Understand updates:** [copies, subscriptions, and invitations](getting-started/calendar-behavior.mdx), [troubleshooting](help/troubleshooting.mdx).
 - **Check availability:** [what is live](getting-started/availability.mdx) lists Free, Pro, pilot and excluded capabilities.
 - **Follow the beta:** [roadmap](getting-started/roadmap.mdx) lists validation work and intentional exclusions.
+- **Organizer workflows:** [programs and waitlists](managed/programs-and-schedules.mdx), [change follow-up](managed/change-follow-up.mdx), [lineup embeds](managed/calendar-embeds.mdx) and [Smart Links](managed/smart-links.mdx).
+- **Developer release:** [SDKs and integrations](events-api/sdk-release.mdx) explains source releases and server-only setup.
+- **Changelog:** [recent changes](changelog.mdx) records the current beta boundary.
 - **Develop with Events:** [quickstart](events-api/quickstart.mdx), [API reference](events-api/reference.mdx).
 
 [Try the button generator](https://oxhq.github.io/calit-now/#generator) · [Open Studio](https://app.calit.now) · [Compare hosted plans](https://app.calit.now/pricing)

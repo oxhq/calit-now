@@ -1,0 +1,32 @@
+---
+title: "SDKs and integrations"
+description: "Use the generated Events clients from source and keep credentials on your server."
+---
+
+The Events v1 OpenAPI contract generates TypeScript, Python, PHP, Go and Ruby clients. The checked-in source artifacts and examples are the reliable distribution for this beta. Registry publication is a separate release step and is not promised by the application deployment.
+
+## Source clients
+
+The [Calit Events SDK repository](https://github.com/oxhq/calit-events) is the canonical source release. The repository includes generated clients, operation manifests and integration examples. Use the pinned release or a commit, run its tests, and keep the generated client with your application's lockfile.
+
+| Language | Package or module | Use |
+| --- | --- | --- |
+| TypeScript | `@oxhq/calit-events` | Server-side Node.js client with generated types. |
+| Python | `calit-events` | Server-side Python client. |
+| PHP | `oxhq/calit-events` | Laravel and PHP integrations. |
+| Go | `github.com/oxhq/calit-events/go` | Server-side Go client. |
+| Ruby | `calit-events` | Server-side Ruby client. |
+
+Registry availability is not guaranteed by the source release. Check the package registry before adding a dependency. If a package is absent, use the repository release and its generated client directory.
+
+## Server-only setup
+
+Set `CALIT_API_KEY` in secret storage. Use a Sandbox key (`sk_test_…`) for `.test` or `.invalid` recipients and a Live key (`sk_live_…`) only after Live setup is ready. Never expose a key in browser code, a public URL, a client bundle or a shared log. Use the same `Idempotency-Key` when retrying a lost response, and a new key for a distinct mutation.
+
+For webhooks, verify the original request bytes with the `whsec_…` secret before parsing JSON. Store each `Webhook-Id` to deduplicate retries and return a `2xx` only after saving or safely queuing the update.
+
+## Integration examples
+
+The source repository includes Node/TypeScript, PHP, Laravel, WordPress, Next.js, Go, Python and Ruby examples. Keep API calls on your server and pass only the result you intend to show to the browser. Publication and program endpoints use an eligible Live key. Sandbox sends remain private captures.
+
+[Events API quickstart](/events-api/quickstart) · [API reference](/events-api/reference) · [Webhooks](/events-api/webhooks)
