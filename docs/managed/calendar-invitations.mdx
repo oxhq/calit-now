@@ -7,7 +7,7 @@ A calendar invitation is different from a public event link or a downloaded cale
 
 ## Check your Live access
 
-Calit starts setting up your sender when you verify your email. Free and Pro both include invitations. You can complete setup yourself. Sender checks, recipient safeguards and rate limits apply to both plans.
+Calit starts setting up your sender when you verify your email. Setup can take several minutes. If an automatic check is pending, you can leave the page and return later. Free and Pro both include invitations. You can complete setup yourself. Sender checks, recipient safeguards and rate limits apply to both plans.
 
 - **Studio** — Open **Guests** on a published event. If you see **Start invitation setup** or **Retry Live setup**, select it and check the status again. When the form appears, enter the addresses, select **Review invitation** and confirm the recipients. Check delivery status after sending.
 - **API:** Go to **Developers → Event console → Live** and check whether Live is available. If your project has the **Live API setup**, follow its approved recipient and sender settings and use a Live key. A Sandbox event can't be promoted to Live; create a new event with the Live credentials. A Live key is not usable in the Sandbox editor.
@@ -22,6 +22,6 @@ Edit or cancel the same event instead of creating another copy. A guest's app de
 - **Delivered** means the destination email server accepted the message, not that it reached the inbox.
 - **Accepted, tentative, or declined RSVP** records a guest response Calit received for the invitation. It does not follow from delivery alone.
 
-If a guest cannot find the invitation, ask them to check Junk or Spam. If their calendar still shows an older time or location, compare it with the latest email and the published event page before replying. In beta testing, a Gmail address with a plus tag received the update while Google Calendar kept the original date. Calit ignores replies to an older revision.
+If a guest cannot find the invitation, ask them to check Junk or Spam. If their calendar still shows an older time or location, compare it with the latest email and the published event page before replying. Google Calendar may keep an old entry when a guest uses a plus-tagged Gmail address. Use the primary address where possible. Calit ignores replies to an older revision.
 
 For beta, start with Gmail/Google Calendar or Outlook. Direct iCloud invitations are not supported in the beta; share the event page or use a [calendar subscription](/managed/calendar-subscriptions) where appropriate. Don't use a subscription as the sole way to notify guests of an urgent time change.

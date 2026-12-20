@@ -3,10 +3,15 @@ title: "Events API reference"
 description: "Read the Events endpoints, authentication model, and delivery states."
 ---
 
-Base URL: `https://api.calit.now/v1`. Send the API secret in `Authorization: Bearer …`. API keys are scoped to a project and environment. These endpoints do not use your Studio session. A missing or invalid key on a protected endpoint returns a JSON `401`, not a login redirect. All event mutations require an `Idempotency-Key`; editing an existing event also needs its current `expected_revision`.
+Send requests to `https://api.calit.now/v1` with `Authorization: Bearer …`. Keys identify a project and environment. A missing or invalid key returns JSON with status `401`. Use an `Idempotency-Key` for each write. To edit an existing invitation, include its current `expected_revision`.
+
+The [SDKs](/events-api/sdk-release) cover the 21 operations in the [OpenAPI contract](https://github.com/oxhq/calit-events/blob/v0.2.0/calit-events-v1.yaml). The separate Studio publication routes below are available over HTTP.
+
+## Events and delivery
 
 | Method | Route under `/v1` | Purpose |
 | --- | --- | --- |
+| GET | `/events` | List the project’s events, newest first. |
 | POST | `/events` | Create an event and one delivery per attendee. |
 | GET | `/events/{id}` | Read the event, revision, guest RSVP status, and latest deliveries. |
 | PATCH | `/events/{id}` | Edit dates or details. This doesn't replace the attendee list. |
@@ -16,7 +21,7 @@ Base URL: `https://api.calit.now/v1`. Send the API secret in `Authorization: Bea
 | GET | `/operations/{id}` | Inspect outcomes per attendee for a specific operation. |
 | GET | `/deliveries/{id}/raw-mime` | Inspect the compiled files for an authorized delivery. Requires a key with raw access and an unexpired artifact. |
 | POST | `/sandbox/deliveries/{id}/simulate` | Simulate delivery feedback without sending email. |
-| POST | `/sandbox/send-test` | Send a controlled test event to the verified owner in the private sandbox. |
+| POST | `/sandbox/send-test` | Send a one-time test to the enrolled project owner’s exact verified and allowlisted inbox. Requires a test key and separate access. |
 
 ### Programs and enrollments
 
@@ -33,9 +38,18 @@ These operations use the same bearer-key and idempotency rules. Program and enro
 | POST | `/programs/{id}/enrollments` | Enroll attendees or update their choices. |
 | POST | `/programs/{id}/enrollments/remove` | Remove an enrollment. |
 
-### Publications and change acknowledgments
+## Change acknowledgments
 
-Publications are the API equivalent of Studio event pages. They produce the same managed public URL. Publishing a publication never silently dispatches guest email.
+Use a Live key for the publication’s workspace.
+
+| Method | Route under `/v1` | Purpose |
+| --- | --- | --- |
+| GET | `/publications/{id}/acknowledgments` | List responses to the current change. |
+| POST | `/publications/{id}/acknowledgments/prepare` | Prepare a follow-up for one guest without sending it. |
+
+## Studio publication routes
+
+Publications are the API equivalent of Studio event pages. They produce the same managed public URL. Publishing a draft does not send guest invitations. Use a scoped Live key. A later edit or cancellation can notify invited guests. Supply the publication’s current sequence as `expected_sequence` before editing and include the latest `expected_guest_revision` for a roster change.
 
 | Method | Route under `/v1` | Purpose |
 | --- | --- | --- |
@@ -47,10 +61,11 @@ Publications are the API equivalent of Studio event pages. They produce the same
 | PUT | `/publications/{id}/distribution` | Update lineup, measurement and self-invite settings. |
 | POST | `/publications/{id}/cancel` | Cancel a publication while preserving its public page. |
 | DELETE | `/publications/{id}` | Remove a publication using its current sequence. |
-| GET | `/publications/{id}/acknowledgments` | List change acknowledgment attempts. |
-| POST | `/publications/{id}/acknowledgments/prepare` | Prepare one guest's follow-up without sending it. |
+| GET | `/publications/{id}/guests` | Read the guest list, current sequence and guest revision. |
+| POST | `/publications/{id}/guests` | Invite the selected `emails` using the current sequence and guest revision. |
+| POST | `/publications/{id}/guests/remove` | Remove one `email` and request a targeted cancellation. |
 
-Verified Free and Pro workspaces can complete Live setup when sender checks pass. A real-inbox test must use an eligible Live key and a deliberate recipient. Ordinary Sandbox mutations accept example recipients ending in `.test` or `.invalid`, and Sandbox mail is private. The same event ID is used when editing or cancelling an invitation. The Events API does not require calendar OAuth.
+Verified Free and Pro workspaces can [set up Live invitations](/managed/calendar-invitations). Use a Live key for real guests. Ordinary Sandbox events accept `.test` or `.invalid` recipients and capture messages privately. The restricted `/sandbox/send-test` route is a separate enrollment for controlled testing. Pro approval does not enable it.
 
 ## Example mutation bodies
 
