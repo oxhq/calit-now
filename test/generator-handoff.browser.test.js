@@ -38,8 +38,18 @@ test('generator handoff opens a public unsaved Studio draft', { skip: !process.e
     assert.deepEqual([...params.keys()].sort(), ['end', 'location', 'start', 'timezone', 'title']);
     assert.equal(params.get('title'), 'Open studio night');
     assert.equal(params.get('location'), 'Studio 04, Tijuana');
+    assert.equal(params.get('timezone'), 'America/Tijuana');
+    assert.equal(params.get('start'), '2027-10-17T01:00:00.000Z');
+    assert.equal(params.get('end'), '2027-10-17T03:00:00.000Z');
     assert.equal(params.has('attendees'), false);
     assert.equal(params.has('destination'), false);
+    await page.getByRole('checkbox', { name: 'All-day event' }).check();
+    const allDay = new URLSearchParams(new URL(await draft.getAttribute('href')).hash.slice('#button?'.length));
+    assert.equal(allDay.get('start'), '2027-10-16');
+    assert.equal(allDay.get('end'), '2027-10-17');
+    await page.getByRole('textbox', { name: 'Event name' }).fill('');
+    assert.equal(await draft.isVisible(), false);
+    assert.equal(await draft.getAttribute('href'), null);
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
