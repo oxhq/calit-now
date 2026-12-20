@@ -6,7 +6,7 @@ description: "Find the likely cause and a check you can run before changing your
 | What you see | What to check first |
 | --- | --- |
 | No button | Check whether the CMS removed the script, or the network panel shows a blocked asset. Open a minimal HTML example on the same host. |
-| A date/title error | Check that the title isn't blank, timed events have an end and a timezone or offsets, and the start comes before the end. |
+| A dates or calendar details error | Check that the title isn't blank, timed events have an end and a timezone or offsets, and the start comes before the end. If you set iCalendar fields, check that `sequence` is a nonnegative integer with a `uid`, `status="CANCELLED"` has a `uid` and a positive `sequence`, `url` is an absolute HTTP(S) URL, and `last-modified` has an explicit offset. |
 | A day is missing from an all-day event | The end date is exclusive. Use the day after the last intended date. |
 | The button doesn't show an RSVP action | Use the HTML component and add an action slot. Quick embed settings don't include HTML. |
 | The link opened Google but nothing was added | A provider editor creates an independent copy only after the visitor saves it. |
