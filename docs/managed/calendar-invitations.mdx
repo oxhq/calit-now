@@ -9,10 +9,18 @@ A calendar invitation is different from a public event link or a downloaded cale
 
 Calit starts setting up your sender when you verify your email. Setup can take several minutes. If an automatic check is pending, you can leave the page and return later. Free and Pro both include invitations. You can complete setup yourself. Sender checks, recipient safeguards and rate limits apply to both plans.
 
-- **Studio** — Open **Guests** on a published event. If you see **Start invitation setup** or **Retry Live setup**, select it and check the status again. When the form appears, enter the addresses, select **Review invitation** and confirm the recipients. Check delivery status after sending.
+- **Studio** — Open **Guests** on a published event. If you see **Start invitation setup** or **Retry Live setup**, select it and check the status again. When the form appears, enter the addresses, select **Review invitation**, inspect the immediate and scheduled counts, and confirm once. One confirmation can include up to 200 guests for the event. Active and scheduled guests count toward that same limit. For example, a group of 60 fits in one confirmation. The preview checks the full monthly allowance. If it does not fit, Calit queues none of it.
 - **API:** Go to **Developers → Event console → Live** and check whether Live is available. If your project has the **Live API setup**, follow its approved recipient and sender settings and use a Live key. A Sandbox event can't be promoted to Live; create a new event with the Live credentials. A Live key is not usable in the Sandbox editor.
 
 To see your monthly allowance or request a larger plan, [open Plans in Studio](https://app.calit.now/pricing). Plan approval leaves Live setup unchanged. If **Guests** says invitations are unavailable, retry the setup prompt when offered. You can also share the published page with guests or let them subscribe to the calendar.
+
+CSV imports are available on Free and Pro. Importing sends no mail and uses no invitation slots. Calit checks your balance at review and again at confirmation, then reserves one slot per new guest for this event.
+
+The default limit is 20 new invitations per rolling hour. A new workspace can be limited to 10 new contacts per rolling 24 hours during its first seven days. Sender safety checks can delay or stop delivery. Scheduled invitations stop when the event ends.
+
+Open **Guests** to see who is waiting and when the next group can go out. Cancelling pending invitations frees their monthly slots. Cancelling the event stops unsent invitations and returns their reservations. If you edit the event before a scheduled invitation goes out, Calit uses the latest details. Provider acceptance does not guarantee inbox delivery.
+
+The Events API endpoint `POST /v1/publications/{id}/guests` accepts up to 50 email addresses per request.
 
 ## Change an invitation or check a reply
 

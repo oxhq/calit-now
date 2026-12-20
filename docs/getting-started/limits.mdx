@@ -28,7 +28,11 @@ A program counts as active while it contains at least one published, active sess
 
 Both plans include [CSV roster imports](/managed/programs-and-schedules). Upload up to 1 MiB and store up to 1,000 distinct schedules per program, including inactive ones. Importing sends no mail and uses no invitations.
 
-Calit checks the monthly and rolling-hour allowances at review and again at confirmation. Each guest uses one direct invitation the first time you invite them to an event. If the selection exceeds either allowance, Calit queues none of it. Studio allows up to 50 new guests per batch and 200 active guests per event. The default rolling-hour limit is 20 new invitations and can vary by workspace.
+Studio shows how many invitations can go out now and how many will wait. You can confirm the entire selection once, up to 200 active and scheduled guests combined per event. Each person you invite to an event for the first time uses one monthly slot. Calit checks your balance at review and again at confirmation. If the whole group fits, Calit reserves those slots immediately. Otherwise it queues none of the group.
+
+The default limit is 20 new invitations per rolling hour. During the first seven days a new workspace can be limited to 10 new contacts per rolling 24 hours. Sender safety checks can delay or stop delivery. Each group receives the latest event details. Calit stops sending scheduled invitations when the event ends.
+
+Cancel pending invitations in **Guests** to free their reserved slots. Cancelling the event also stops unsent invitations and returns their reservations.
 
 ## Can my workspace send invitations?
 
@@ -36,6 +40,6 @@ You can set up invitations on Free or Pro without requesting access. Calit start
 
 When the invitation form appears, review the recipients before sending. While setup is pending, you can still share the event link, offer subscriptions or try the Sandbox test inbox.
 
-An Events API event can have up to 200 attendees. Studio lets you review up to 50 addresses per batch. Monthly allowances, hourly limits and new sender safeguards also apply. On a temporary rate limit, wait until the response's `Retry-After` time.
+An Events API event can have up to 200 attendees. The roster endpoint, `POST /v1/publications/{id}/guests`, accepts up to 50 email addresses per request. The same monthly, hourly and sender limits apply. On a temporary rate limit, wait until the response's `Retry-After` time. Provider acceptance does not guarantee inbox delivery.
 
 [Read the Live invitation guide](/managed/calendar-invitations) for the differences between Sandbox and Live. Direct iCloud invitations and general-purpose Live email are outside this beta. Raw message previews and downloads expire after 24 hours.
