@@ -17,7 +17,7 @@ The private link offers **Acknowledge change** and **Reject change**. Opening th
 
 ## Automatic reminders
 
-Pro organizers can schedule one automatic change reminder per guest for each material change. Choose **Remind once in 30 min** at least 30 minutes before the event. The reminder is held until its durable event deadline, then wakes the delivery path without an always-on scheduler. A guest response or organizer stop action cancels it. Do not describe the reminder as delivered until the guest's delivery status confirms the handoff.
+With Pro, choose **Remind once in 30 min** while the event is more than 30 minutes away. Calit checks again 30 minutes after you turn it on. If the guest still needs to acknowledge that change, Calit can send one reminder. Acknowledging or rejecting the change stops the reminder. You can also stop it yourself. A calendar RSVP and a change acknowledgment are separate actions.
 
 API clients can prepare one follow-up with `POST /v1/publications/{id}/acknowledgments/prepare`. It requires the current publication sequence, selected guest and an idempotency key. Preparing a message never sends it.
 

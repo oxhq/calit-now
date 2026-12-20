@@ -3,7 +3,7 @@ title: "What is live"
 description: "Current availability, limits, pilots and intentional exclusions in Calit Beta."
 ---
 
-This page is the current product boundary for the beta. If a page elsewhere describes an older rollout, use this page and the linked user guide for current customer behavior.
+[Start in Studio](https://app.calit.now/) to publish an event, invite guests or manage a program. Developers can [install a client](/events-api/sdk-release) and try the Events API privately in Sandbox.
 
 ## Available to verified Free workspaces
 
@@ -22,20 +22,18 @@ The standard Free allowance is 10 new publications and 50 direct invitations per
 
 Pro raises the allowance to 100 new publications and 500 direct invitations per UTC month, and allows 10 active programs at a time. It adds bulk roster imports, repeat sessions, program cloning, automatic change reminders and hiding Calit attribution on published event pages. Complimentary Pro is manually reviewed and does not create a charge.
 
-[Request Pro access](https://app.calit.now/pricing/pro) · [Compare limits](limits)
+[Request Pro access](https://app.calit.now/pricing/pro) · [Compare limits](/getting-started/limits)
 
-## Pilot or separately configured
+## Other availability
 
 - **Booking** is a capture-only pilot. It accepts synthetic recipients and does not send a real invitation.
-- **Automatic change reminders** are a Pro capability. Choose one reminder at least 30 minutes before the event; delivery safeguards still apply.
 - **Paid Pro subscriptions** are not available in this beta. A complimentary Pro request never starts a subscription or charge.
 - **Webhooks, custom domains and sender-domain changes** require project configuration and operational review.
-- **Generated SDKs** are available from the [Calit Events source repository](https://github.com/oxhq/calit-events). Check its release notes for package-registry availability.
 
 ## Outside this beta
 
-Direct iCloud invitations, generic-purpose transactional Mail, Google Calendar account connection, background calendar synchronization and “Join with Google” are not available. A public event link or subscription is the fallback when a guest does not receive an invitation.
+Direct iCloud invitations, general-purpose transactional Mail, Google Calendar account connection, background calendar synchronization and “Join with Google” are not available. A public event link or subscription is the fallback when a guest does not receive an invitation.
 
-## Evidence and roadmap
+## More help
 
-The event-driven recovery path is live. Automatic change reminders wake from a durable event at the selected 30-minute deadline, and the app and database return to sleep when idle. See [Calendar invitations](/managed/calendar-invitations), [Change follow-up](/managed/change-follow-up) and [Beta onboarding](/getting-started/beta).
+See [Calendar invitations](/managed/calendar-invitations), [Change follow-up](/managed/change-follow-up) and the [beta roadmap](/getting-started/roadmap).

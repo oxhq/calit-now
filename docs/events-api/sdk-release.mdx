@@ -1,32 +1,63 @@
 ---
-title: "SDKs and integrations"
-description: "Use the generated Events clients from source and keep credentials on your server."
+title: "Install an Events SDK"
+description: "Install a server-side client for TypeScript, Python, PHP, Go or Ruby and make your first Sandbox request."
 ---
 
-The Events v1 OpenAPI contract generates TypeScript, Python, PHP, Go and Ruby clients. The checked-in source artifacts and examples are the reliable distribution for this beta. Registry publication is a separate release step and is not promised by the application deployment.
+[Calit Events 0.2.0](https://github.com/oxhq/calit-events/releases/tag/v0.2.0) includes five clients for the [v1 API](/events-api/reference). They share the same [OpenAPI contract](https://github.com/oxhq/calit-events/blob/v0.2.0/calit-events-v1.yaml) and [21 operations](https://github.com/oxhq/calit-events/blob/v0.2.0/operations.json).
 
-## Source clients
+## Install one client
 
-The intended [Calit Events SDK repository](https://github.com/oxhq/calit-events) is the canonical source release. The planned v0.2.0 release includes generated clients, operation manifests and integration examples. The repository endpoint was not publicly resolvable during this documentation check, so treat the link as a release destination to verify before publishing package-install instructions. Use a pinned release or commit once it is available, run its tests, and keep the generated client with your application's lockfile.
+Use the pinned GitHub release or the Go module. The release includes source archives and a [SHA256SUMS file](https://github.com/oxhq/calit-events/releases/download/v0.2.0/SHA256SUMS) for checking downloads. Keep your dependency lockfile with your application.
 
-| Language | Package or module | Use |
-| --- | --- | --- |
-| TypeScript | `@oxhq/calit-events` | Server-side Node.js client with generated types. |
-| Python | `calit-events` | Server-side Python client. |
-| PHP | `oxhq/calit-events` | Laravel and PHP integrations. |
-| Go | `github.com/oxhq/calit-events/go` | Server-side Go client. |
-| Ruby | `calit-events` | Server-side Ruby client. |
+<CodeGroup>
+```bash TypeScript (Node 22+)
+npm install https://github.com/oxhq/calit-events/releases/download/v0.2.0/oxhq-calit-events-0.2.0.tgz
+```
+```bash Python (3.11+)
+python -m pip install https://github.com/oxhq/calit-events/releases/download/v0.2.0/calit_events-0.2.0-py3-none-any.whl
+```
+```bash PHP (8.2+)
+composer config repositories.calit vcs https://github.com/oxhq/calit-events
+composer require oxhq/calit-events:0.2.0
+```
+```bash Go (1.22+)
+go get github.com/oxhq/calit-events/go@v0.2.0
+```
+```bash Ruby (3.1+)
+curl -fLO https://github.com/oxhq/calit-events/releases/download/v0.2.0/calit-events-0.2.0.gem
+gem install --local calit-events-0.2.0.gem
+```
+</CodeGroup>
 
-Once published, the repository release should be the reliable fallback. Check each package registry and the repository access before adding a dependency. If a package is absent, use the verified v0.2.0 archive and its generated client directory.
+## Read events in Sandbox
 
-## Server-only setup
+Create a [Sandbox key](/events-api/quickstart) and set `CALIT_API_KEY` in your server environment. Keep keys and webhook secrets out of browser code, URLs and logs.
 
-Set `CALIT_API_KEY` in secret storage. Use a Sandbox key (`sk_test_…`) for `.test` or `.invalid` recipients and a Live key (`sk_live_…`) only after Live setup is ready. Never expose a key in browser code, a public URL, a client bundle or a shared log. Use the same `Idempotency-Key` when retrying a lost response, and a new key for a distinct mutation.
+<CodeGroup>
+```js Node.js
+import { CalitEventsClient } from '@oxhq/calit-events'
+const client = new CalitEventsClient(process.env.CALIT_API_KEY)
+const events = await client.listEvents()
+```
+```python Python
+import os
+from calit_events import CalitEventsClient
 
-For webhooks, verify the original request bytes with the `whsec_…` secret before parsing JSON. Store each `Webhook-Id` to deduplicate retries and return a `2xx` only after saving or safely queuing the update.
+client = CalitEventsClient(os.environ["CALIT_API_KEY"])
+events = client.listEvents()
+```
+```php PHP
+<?php
+require 'vendor/autoload.php';
+$client = new Calit\Events\CalitEventsClient(getenv('CALIT_API_KEY'));
+$events = $client->listEvents();
+```
+</CodeGroup>
 
-## Integration examples
+See the [Go](https://github.com/oxhq/calit-events/tree/v0.2.0/go) and [Ruby](https://github.com/oxhq/calit-events/tree/v0.2.0/ruby) examples. To try an invitation, use a `.test` or `.invalid` guest address. Sandbox captures mail privately.
 
-The source repository includes Node/TypeScript, PHP, Laravel, WordPress, Next.js, Go, Python and Ruby examples. Keep API calls on your server and pass only the result you intend to show to the browser. Publication and program endpoints use an eligible Live key. Sandbox sends remain private captures.
+## Move to Live
 
-[Events API quickstart](/events-api/quickstart) · [API reference](/events-api/reference) · [Webhooks](/events-api/webhooks)
+Complete [Live setup](/managed/calendar-invitations) and create a scoped Live key. Start a new Live event. Keep the same event ID through updates and cancellation. The [TypeScript](https://github.com/oxhq/calit-events/blob/v0.2.0/typescript/examples/lifecycle.mts) and [PHP](https://github.com/oxhq/calit-events/blob/v0.2.0/php/examples/php-lifecycle.php) examples show the sequence.
+
+Reuse an idempotency key when retrying an identical write. Use a new key for a different change. Read the latest revision before editing. Verify [webhooks](/events-api/webhooks) against the original bytes and deduplicate retries before applying them. Check the operation audit for delivery outcomes and guest responses separately.
