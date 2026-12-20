@@ -17,7 +17,7 @@ for (const width of [320,390,768,1024,1440]) for (const colorScheme of ['light',
  page.on('requestfailed', r => failed.push(r.url()));
  page.on('response', r => {if(r.status() >= 400) failed.push(r.url());});
  const response = await page.goto(origin); assert.equal(response.status(),200); await page.evaluate(() => document.fonts.ready);
- assert.equal(await page.locator('main h1').textContent(),'Change the plan.Keep the link.');
+ assert.equal(await page.locator('main h1').textContent(),'Plans changed.Who’s in?');
  assert.equal(await page.locator('main').count(),1);
  assert.equal(await page.locator('a[href="https://app.calit.now/pricing"]').count(),4);
 assert.equal(await page.locator('a[href="https://docs.calit.now/getting-started/availability"]').count(),1);
@@ -33,10 +33,35 @@ assert.equal(await page.locator('a[href="https://docs.calit.now/getting-started/
  const snapshotsPush = file => snaps.push(file);
  if([390,1440].includes(width)) {await capture('hero'); await capture('full',{fullPage:true});}
  await page.keyboard.press('Tab'); assert.equal(await page.locator(':focus').textContent(),'Skip to content'); await page.keyboard.press('Enter');
- for(const [label,day,rev] of [['Create','17','REV 01'],['Reschedule','18','REV 02'],['Cancel','18','REV 03']]){
-  const button = page.getByRole('button',{name:label,exact:true});await button.focus(); await page.keyboard.press('Enter');
-  assert.equal(await button.getAttribute('aria-pressed'),'true'); assert.equal(await page.locator('#day').textContent(),day);assert.equal(await page.locator('#revision').textContent(),rev);
+ for(const label of ['Review change','Guest view','Outcomes']){
+  const button = page.getByRole('tab',{name:label,exact:true}); await button.click();
+  assert.equal(await button.getAttribute('aria-selected'),'true');
  }
+ await page.getByRole('tab',{name:'Guest view',exact:true}).click();
+ await page.getByRole('button',{name:'Yes, keep my place',exact:true}).click();
+ assert.match(await page.locator('.demo-result').innerText(),/Maya confirmed/);
+ await page.getByRole('tab',{name:'Outcomes',exact:true}).click();
+ const verifyCounts = async expected => {
+  const counts = (await page.locator('.outcome-list b').allTextContents()).map(Number);
+  assert.deepEqual(counts, expected);
+  assert.equal(counts.reduce((a, b) => a + b), 60);
+ };
+ await verifyCounts([43,8,5,4]);
+ for(const [choice, note] of [['Sat, Oct 17','One seat left'], ['Mon, Oct 19','now full'], [null, 'declined']]) {
+  await page.getByRole('button',{name:/Reset example/}).click();
+  await verifyCounts([42,8,6,4]);
+  await page.getByRole('button',{name:/Reply as Maya/}).click();
+  if(choice) {
+   await page.getByRole('button',{name:'Choose another session'}).click();
+   await page.getByRole('button',{name:new RegExp(choice)}).click();
+  } else await page.getByRole('button',{name:'I can’t attend'}).click();
+  await page.getByRole('button',{name:/See organizer totals/}).click();
+  assert.ok((await page.locator('.demo-outcome').innerText()).includes(note));
+  await verifyCounts(choice ? [42,9,5,4] : [42,8,5,5]);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
+ }
+ await page.keyboard.press('ArrowLeft');
+ assert.equal(await page.getByRole('tab',{name:'Guest view'}).getAttribute('aria-selected'),'true');
  const theme = page.getByRole('button',{name:colorScheme==='light'?'Use dark mode':'Use light mode'});
  await theme.click();assert.equal(await page.locator('html').getAttribute('data-mode'),colorScheme==='light'?'dark':'light');
  await page.reload();assert.equal(await page.locator('html').getAttribute('data-mode'),colorScheme==='light'?'dark':'light');
@@ -45,7 +70,7 @@ assert.equal(await page.locator('a[href="https://docs.calit.now/getting-started/
 }
 const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:650}});
 const page=await context.newPage();await page.goto(origin);
-assert.equal(await page.locator('.stages').isVisible(),false);assert.equal(await page.locator('#status').textContent(),'Rescheduled');assert.equal(await page.locator('.proof-label').textContent(),'Example');
+assert.equal(await page.locator('.demo-tabs').isVisible(),false);assert.equal(await page.locator('.proof-label').textContent(),'Illustrative demo');
 assert.ok(await page.getByRole('link',{name:'Create an account'}).isVisible());await context.close();
 console.log('PASS static / JavaScript disabled. Screenshots:',snaps.length);
 } finally {await browser.close();}

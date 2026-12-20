@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#1749df">
-<title>Calit.now · Event links and calendar invitations</title>
-<meta name="description" content="Publish one event link, send calendar invitations and keep guests in the loop when plans change. Start with Calit Studio, the Events API or a free calendar button.">
+<title>Calit.now · Plans changed. Who’s in?</title>
+<meta name="description" content="Calit helps organizers publish events, send calendar invitations and see who has acknowledged a change when plans move.">
 <link rel="canonical" href="https://calit.now/"><meta property="og:url" content="https://calit.now/"><meta property="og:type" content="website"><meta property="og:site_name" content="Calit.now">
-<meta property="og:title" content="Change the plan. Keep the link."><meta property="og:description" content="Event links for hosts. Calendar invitations for developers."><meta property="og:image" content="https://calit.now/assets/share.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:alt" content="Calit.now: Change the plan. Keep the link."><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="Plans changed. Who’s in?"><meta property="og:description" content="See who has acknowledged the new plan, and help guests move to another session."><meta property="og:image" content="https://calit.now/assets/share.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:alt" content="Calit.now: Plans changed. Who’s in?"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="/assets/calit-mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/BarlowSemiCondensed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/main.css"><script src="/assets/landing.js" defer></script>
@@ -19,21 +19,49 @@
 <main id="main">
 <section class="shell hero" aria-labelledby="hero-title">
   <div class="intro"><p class="eyebrow"><span class="rule"></span> Calendar publishing &amp; invitations</p>
-    <h1 id="hero-title">Change the plan.<br><em>Keep the link.</em></h1>
-    <p class="lede">Publish an event once. When the date changes, update the page everyone already has. Need a response? Send a calendar invitation instead.</p>
-    <div class="actions"><a class="cta" href="https://app.calit.now/register">Create an account <span aria-hidden="true">→</span></a><a class="textlink" href="https://app.calit.now/pricing">See Free &amp; Pro plans <span aria-hidden="true">↗</span></a><a class="textlink" href="#developers">Explore the API <span aria-hidden="true">↓</span></a></div>
+    <h1 id="hero-title">Plans changed.<br><em>Who’s in?</em></h1>
+    <p class="lede">Move a workshop, see who can still make it and let guests pick another session. Calit updates the roster and sends the calendar changes.</p>
+    <div class="actions"><a class="cta" href="https://app.calit.now/register">Create an account <span aria-hidden="true">→</span></a><a class="textlink" href="https://app.calit.now/pricing">See Free &amp; Pro plans <span aria-hidden="true">↗</span></a><a class="textlink" href="#demo">Try rescheduling <span aria-hidden="true">↓</span></a></div>
   </div>
-  <figure class="proof" aria-labelledby="proof-title">
-    <figcaption class="proof-head" id="proof-title"><span class="lamp"></span>Event preview <span class="proof-label">Example</span></figcaption>
-    <div class="sheet" data-stage="moved">
-      <div class="binding" aria-hidden="true"><i></i><i></i></div>
-      <div class="sheet-body" aria-live="polite" aria-atomic="true">
-        <div class="date"><span>JUN 2027</span><b id="day">18</b><span id="weekday">FRIDAY</span></div>
-        <div class="agenda"><span class="status" id="status">Rescheduled</span><h2>Open studio<br>night</h2><p id="slot">6:00 PM · Tijuana</p></div>
+  <figure id="demo" class="proof change-demo" aria-labelledby="proof-title">
+    <figcaption class="proof-head" id="proof-title"><span class="lamp"></span>Change follow-up <span class="proof-label">Illustrative demo</span></figcaption>
+    <div class="demo-card">
+      <div class="demo-top"><div><span class="demo-kicker">Workshop · 60 guests</span><strong>Move the session</strong></div><span class="demo-badge">No email sent</span></div>
+      <div class="demo-route"><div><small>Was</small><b>Thu, Oct 15</b><span>10:00 AM · Studio A</span></div><span class="demo-arrow" aria-hidden="true">→</span><div class="new-date"><small>Now</small><b>Fri, Oct 16</b><span>10:00 AM · Studio B</span></div></div>
+      <div class="demo-tabs" role="tablist" aria-label="Illustrative change workflow" hidden><button type="button" role="tab" aria-selected="true" data-demo-tab="review">Review change</button><button type="button" role="tab" aria-selected="false" data-demo-tab="guest">Guest view</button><button type="button" role="tab" aria-selected="false" data-demo-tab="outcomes">Outcomes</button></div>
+      <div class="demo-panel" data-demo-panel="review">
+        <p class="demo-question">Who needs a follow-up?</p>
+        <div class="mini-stats"><span><b>42</b> confirmed</span><span><b>8</b> moved</span><span><b>6</b> awaiting</span><span><b>4</b> declined</span></div>
+        <button class="demo-action" type="button" data-demo-next hidden>Reply as Maya <span aria-hidden="true">→</span></button>
       </div>
-      <div class="sheet-stub"><span class="link-glyph" aria-hidden="true">↗</span><span aria-label="Same sample event URL">/e/7e4a…</span><span class="rev" id="revision">REV 02</span></div>
+      <div class="demo-panel" data-demo-panel="guest" hidden>
+        <p class="demo-question">Hi Maya, does the new date work?</p>
+        <div class="guest-choice" data-replies>
+          <button type="button" data-guest-choice="yes">Yes, keep my place</button>
+          <button type="button" data-guest-choice="switch" aria-expanded="false" aria-controls="other-dates">Choose another session</button>
+          <button type="button" data-guest-choice="no">I can’t attend</button>
+        </div>
+        <div id="other-dates" class="guest-choice" hidden>
+          <p>These sessions fit your Calit schedule.</p>
+          <button type="button" data-date="Sat, Oct 17">Sat, Oct 17 · 10 AM · 2 seats left</button>
+          <button type="button" data-date="Mon, Oct 19">Mon, Oct 19 · 10 AM · 1 seat left</button>
+        </div>
+        <p class="demo-result" role="status" hidden></p>
+        <button class="demo-action" type="button" data-outcome hidden>See organizer totals →</button>
+      </div>
+      <div class="demo-panel" data-demo-panel="outcomes" hidden>
+        <p class="demo-question">Organizer view · 60 guests</p>
+        <div class="outcome-list">
+          <span><i class="dot green"></i> Confirmed new date <b>42</b></span>
+          <span><i class="dot blue"></i> Moved to another session <b>8</b></span>
+          <span><i class="dot amber"></i> Awaiting a response <b>6</b></span>
+          <span><i class="dot gray"></i> Declined the change <b>4</b></span>
+        </div>
+        <p class="demo-outcome" role="status">Maya is one of six guests still to reply.</p>
+        <button class="demo-action" type="button" data-demo-reset>Reset example <span aria-hidden="true">↻</span></button>
+      </div>
     </div>
-    <div class="stages" role="group" aria-label="Preview event changes" hidden><button type="button" data-step="created" aria-pressed="false">Create</button><button type="button" data-step="moved" aria-pressed="true">Reschedule</button><button type="button" data-step="cancelled" aria-pressed="false">Cancel</button></div>
+    <p class="demo-note">Try switching Maya’s session, then check the organizer’s totals. This example uses fictional guests and sends no email.</p>
   </figure>
 </section>
 <section class="paper-rule" id="use-calit" aria-labelledby="ways-title"><div class="shell ways">
@@ -45,7 +73,7 @@
   </dl></div></section>
 <section class="plan-strip" aria-labelledby="plans-title"><div class="shell plan-grid">
   <div><p class="eyebrow"><span class="rule"></span> Free &amp; Pro</p><h2 id="plans-title">Free to publish.<br><em>Pro when you need more.</em></h2></div>
-  <div><p>Verify your email to publish events and set up calendar invitations on Free. Request Pro for higher limits, roster imports and repeat sessions. <a class="textlink" href="https://docs.calit.now/getting-started/availability">See what is live</a>.</p><a class="cta" href="https://app.calit.now/pricing">Compare plans <span aria-hidden="true">↗</span></a></div>
+  <div><p>Verify your email to publish events and set up calendar invitations on Free. Preview schedule conflicts and track replies for free. Request Pro for guest switching, automatic follow-ups and Google Sheets sync. <a class="textlink" href="https://docs.calit.now/getting-started/availability">See what is live</a>.</p><a class="cta" href="https://app.calit.now/pricing">Compare plans <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="devband" id="developers" aria-labelledby="dev-title"><div class="shell devgrid">
   <div><p class="eyebrow"><span class="rule"></span> For developers</p><h2 id="dev-title">Your first invite,<br><em>without the send.</em></h2><p class="dev-copy">Create a test key, send a sample event and inspect the invitation in your private sandbox mailbox. No DNS setup or real recipient needed.</p><div class="actions"><a class="cta light" href="https://docs.calit.now/">Read the docs <span aria-hidden="true">↗</span></a></div><p class="live-note"><strong>Going live?</strong> Verify your workspace and complete Live sender setup. Free and Pro can use Live when sender checks pass. A test key never sends this example to an inbox.</p></div>

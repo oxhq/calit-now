@@ -1,6 +1,6 @@
 # Calit.now public homepage
 
-The marketing site and canonical legal pages live at `calit.now`. The example never sends email. The deployable artifact contains the static files under `landing/public` and two HTML documents rendered from the reviewed templates in `landing/legal`. Publish the generated directory as a whole. Direct Upload replaces the production site, so uploading only `landing/public` would remove the legal pages.
+The marketing site and canonical legal pages live at `calit.now`. The interactive workshop shows how 60 guests respond to a schedule change. Choosing a response updates the organizer totals in the current page. Resetting the example restores all 60 guests to the starting state. The example never sends email. The deployable artifact contains the static files under `landing/public` and two HTML documents rendered from the reviewed templates in `landing/legal`. Publish the generated directory as a whole. Direct Upload replaces the production site, so uploading only `landing/public` would remove the legal pages.
 
 The account and product stay on `app.calit.now` and the documentation stays on `docs.calit.now`. The open-source generator and its embed distribution remain on GitHub Pages, built from `site/` by the existing workflow.
 
