@@ -1,0 +1,63 @@
+---
+title: "Google Sheets roster sync"
+description: "Keep a program roster in a private Google Sheet and sync assignments to Calit."
+---
+
+On Pro, you can use a private Google Sheet to add people to a program and update their assignments. An Apps Script sends the roster to Calit when you edit the sheet or submit a form. Changes in Calit do not flow back to the sheet. Sync sends no invitations and requires no Google Calendar connection.
+
+For a one-time import on either plan, use [Import roster](/managed/programs-and-schedules#import-a-roster) instead.
+
+## Prepare the sheet
+
+Create a private Google Sheet with a tab named **Roster**. Put the column names in the first row. For example, a workshop roster could look like this.
+
+| email | tracks | event_ids |
+| --- | --- | --- |
+| `maya@example.com` | Morning, Studio | |
+| `sam@example.com` | `*` | |
+| `lee@example.com` | | `YOUR_EVENT_ID` |
+
+Replace the example track names and event ID with values from your program. The script skips rows with a blank email. For each address, fill exactly one assignment column. You can omit the unused column if all rows use the same kind of assignment.
+
+- **tracks** contains one or more track names separated by commas. Use `*` to grant access to every session in the program.
+- **event_ids** contains one or more Calit event IDs separated by commas.
+
+Do not fill both assignment columns for one person. Email addresses must be valid and unique in the batch. The sync accepts up to 1,000 rows and a request body up to 1 MiB.
+
+Limit sheet editors and Apps Script access to people you trust to manage this program. The script reads the whole **Roster** tab when it runs, so do not add unrelated personal data to that tab.
+
+## Create the sync endpoint
+
+1. Open Studio and select the program.
+2. Expand **Google Sheets sync**.
+3. Click **Create sync endpoint**.
+4. Use **Copy token** and **Copy Apps Script**. The generated script already includes the endpoint. Save the token while it is visible.
+5. In Google Sheets, open **Extensions → Apps Script**. Paste the script and save it.
+6. In Apps Script, open **Project Settings → Script Properties** and add **CALIT_TOKEN** with the private token as its value.
+7. Run **installCalitSync** once and grant the requested Google permissions.
+
+The installation creates edit and form-submit triggers for the active sheet and performs an initial sync. An edit on a tab other than **Roster** does nothing. Use **syncRoster** manually after a formula recalculation or an external import if no edit or form-submit trigger runs.
+
+Reopen the program in Studio. Look for **Last synced** and check an assignment in **Personal schedules**. If the first sync fails, the triggers may already be installed. Correct the row and run `syncRoster` again.
+
+## Assignments and existing guests
+
+Calit applies each batch together. If one row fails validation, none of the rows in that request change. A changed assignment replaces the prior track or session selection. Existing login requirements, self-service permission and expiration stay in place. Unchanged rows are skipped, so a guest who moved sessions keeps that individual assignment on the next sync.
+
+Removing a row from the sheet does not delete or revoke a guest. Revoked and expired enrollments remain inactive. Remove people through the program controls when you need to change their access.
+
+After the sync, open **Tracks & invitations** to review the selected published session and invite the people who are ready. Importing a roster does not reserve invitation slots or send invitations.
+
+## Replace or revoke access
+
+Click **Replace sync endpoint** to create a new token. The old token stops working immediately. Store the replacement in Script Properties and update the script if the endpoint changed.
+
+Click **Revoke endpoint** when the sheet should stop syncing. Delete the two Google triggers in Apps Script when disconnecting the sheet. Never put the token in a cell, a shared document or committed source code.
+
+## Troubleshooting
+
+- If **Last synced** hasn’t changed, open Apps Script **Executions**. Check the **Roster** tab name, the `email` header and the `CALIT_TOKEN` property.
+- If Calit rejects a row, check for duplicate addresses and fill either `tracks` or `event_ids`. Put multiple values in one cell separated by commas. CSV roster imports use a different separator.
+- If the token is unknown or revoked, replace the endpoint in Studio and save the new token in Script Properties. If sharing an error with support, leave out the token and roster.
+
+[Programs, schedules and waitlists](/managed/programs-and-schedules) · [Change follow-up](/managed/change-follow-up) · [Plan limits](/getting-started/limits)

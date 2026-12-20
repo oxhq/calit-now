@@ -12,6 +12,10 @@ description: "Find the likely cause and a check you can run before changing your
 | The link opened Google but nothing was added | A provider editor creates an independent copy only after the visitor saves it. |
 | An existing calendar entry still shows old details | Check whether it is a one-time copy, subscription, or calendar invitation. Each updates differently. |
 | I can publish but cannot send invitations | Check [Live invitation access](/managed/calendar-invitations). Publishing and Sandbox keys don’t enable real email. |
+| A schedule preview shows no known conflict | Calit checks assignments in this workspace. Ask the guest about other calendars or commitments. If counts are unavailable, reopen the review. |
+| A guest cannot switch sessions | Check the [saved guest options](/managed/change-follow-up#let-guests-choose-another-session), current link, program assignment, available places and overlaps. Review offers again after either session changes. |
+| A reminder did not arrive | Check the due time and guest status. A guest who already responded is skipped. The chosen delay must end before the session starts. |
+| A spreadsheet edit did not update a personal schedule | Check **Last synced** and Apps Script **Executions**. [Unchanged assignments](/managed/google-sheets#assignments-and-existing-guests) preserve a guest’s move. Removing a row does not revoke access. |
 | A Sandbox message did not arrive in email | Open **Developers → Calendar test inbox**. Ordinary Sandbox invitations are captured there, not sent. |
 | The API says the event revision is stale | Read the event again, check its current revision, and use a new idempotency key for the corrected edit. |
 | A chat preview shows the old title or date | Open the public page first. If the page is correct, the app may still be showing its cached preview. |

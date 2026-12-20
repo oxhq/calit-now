@@ -1,33 +1,75 @@
 ---
 title: "Change follow-up"
-description: "See who needs help after a schedule change and prepare a clear response."
+description: "Preview a schedule change, find guests who need help and offer another session or a reminder."
 ---
 
-Delivery, RSVP and change acknowledgment answer different questions. A delivered email does not prove a guest replied. An RSVP does not prove attendance. A change acknowledgment confirms that a guest opened the private follow-up and chose to accept or reject the new details.
+Suppose you need to move a Friday workshop. Before you publish, you can see whose Calit schedule would overlap. After you publish, you can follow up with guests who need another date.
 
-## Review the impact
+[Try the 60-guest workshop demo](https://calit.now/#demo) to see how one response changes the organizer’s totals. The example uses fictional guests and sends no email.
 
-After changing an event's time, time zone or location, open **Guests** and choose **Needs change acknowledgment**. The change dashboard separates people who received an invitation, people with a personal calendar copy and people who still need help. It also shows available alternative sessions when reassignment can resolve a conflict.
+## Preview the change
 
-Before sending, check the old and new details and the recipient. A prepared follow-up is a draft and does not dispatch mail. Manual follow-up is included on Free and Pro.
+On Free or Pro, edit the published event and open **Review the change to your event**. Compare the old and proposed details before choosing **Publish this change**.
 
-## Example · moving a workshop to another room
+- **Invitations** counts invited guests. **Personal schedules** shows assigned people and how many have no invitation. Someone can be in both groups, so don’t add the totals.
+- For a schedule change, expand **See affected guests** to find overlaps with other sessions in this workspace. Calit cannot see commitments in a guest’s external calendar.
+- **Other sessions with space** shows upcoming alternatives and their current capacity. The preview reserves no seats and sends no mail.
 
-A class stays at 10 am but moves from Room A to Room B. Six people have direct invitations. Two others have the class on a personal schedule only. Some visitors also downloaded a copy.
+If the counts are unavailable, check the guest list. Choose **Keep editing** and reopen the review to recalculate. Publishing keeps the same event link. A schedule change asks invited guests to reply again. A room-only edit preserves their calendar replies.
 
-1. Edit the original event and review the room change. Expect six invited guests in the preview. The two schedule-only guests are separate. Downloads cannot be counted reliably.
-2. Publish the change. People with invitations can receive a calendar update. A room-only edit preserves existing calendar replies. Subscriptions refresh on the calendar app’s schedule. A downloaded copy still says Room A.
-3. Open **Guests** and review change acknowledgments. If one guest rejects the new room, check for an alternative session with space. If another guest has yet to answer, prepare a personal follow-up or schedule a Pro reminder.
-4. Share the current event page with anyone relying on a downloaded copy. For a last-minute move, also use the channel your class checks immediately.
+## Find guests who need help
 
-## Guest response
+After a time, time zone or location change, open **Guests → Guest resolution**. Select a count to filter the list. Select it again to clear the filter. Use **Refresh status** to load the latest replies.
 
-The private link offers **Acknowledge change** and **Reject change**. Opening the link has no side effects. A response records the guest's choice and stops an opted-in automatic follow-up for that guest. Treat the link like a password and do not paste it into a public page.
+| Outcome | What to do |
+| --- | --- |
+| Confirmed | The guest acknowledged the new details. Check RSVP and attendance separately. |
+| Moved | The guest has another session. Check the invitations for both dates. |
+| Declined | Check whether the guest rejected the change or declined the calendar invitation. A guest who rejected the change may need another date. |
+| Awaiting change reply | Prepare a private follow-up or schedule a Pro reminder. |
+| Delivery problem | Check the delivery status before trying to reach the guest again. |
 
-## Automatic reminders
+Each guest appears once. A delivery problem takes priority over the other outcomes. Someone who moved still counts even when their old invitation has been removed.
 
-With Pro, choose **Remind once in 30 min** while the event is more than 30 minutes away. Calit checks again 30 minutes after you turn it on. If the guest still needs to acknowledge that change, Calit can send one reminder. Acknowledging or rejecting the change stops the reminder. You can also stop it yourself. A calendar RSVP and a change acknowledgment are separate actions.
+## Share a private change link
 
-API clients can prepare one follow-up with `POST /v1/publications/{id}/acknowledgments/prepare`. It requires the current publication sequence, selected guest and an idempotency key. Preparing a message never sends it.
+1. In **Guests**, filter by **Needs change acknowledgment** and choose **Prepare change follow-up** for one guest. For schedule-only guests, use **Review missing invitations** to review who needs an invitation first.
+2. Check the recipient and the before and after details. Copy the message or open an email draft and send it yourself. Preparing a message sends nothing.
+3. Share the link only with that person. Anyone with the link can act for them. Preparing a replacement invalidates their previous pending link.
 
-[Calendar invitations](/managed/calendar-invitations) · [Publish and share](/managed/publish-and-share)
+Opening the link records no decision. **Acknowledge change** confirms the new details. **Reject change** tells the organizer the change does not work. Either answer stops the reminder. Neither changes the guest’s calendar RSVP or records attendance.
+
+If the guest sees **Change link unavailable**, check that they still have an active invitation and that the event is current before preparing a fresh link.
+
+## Move a guest yourself
+
+On either plan, find a guest who rejected the change. Choose **Move to** next to an available session in a shared program and confirm. The move replaces track rules with individual dates for that guest. Review invitations for both dates afterward.
+
+On Pro, select **Cancel the old invitation and send a replacement when I move a guest** before confirming if you want Calit to request both calendar messages.
+
+## Let guests choose another session
+
+On Pro, open **Guest switching and automatic follow-up → Offer another date**. Select upcoming published sessions in the same program and choose **Save guest options**. Eligible guests can use existing private links, including links already shared. Clear the choices and save to withdraw the offer. Review the options again after a new change or an edit to an offered session.
+
+A guest with an eligible seat can select **Switch to this date** under **Choose another session** while their reply is pending or after rejecting the change. Calit checks availability, the approved session version and overlaps in the guest’s Calit schedule again at confirmation. If the last seat is taken or the offer has changed, the original place stays intact. Choose **Review current options** to check again.
+
+A successful switch updates the personal schedule, releases the old seat, stops the reminder and queues a cancellation and a new invitation together. The change link stops working. A first invitation to the new event uses the organizer’s [invitation allowance](/getting-started/limits). Check delivery separately. Guests should accept the replacement invitation and remove any old copy they downloaded themselves.
+
+## Schedule one reminder
+
+Pro organizers can schedule one reminder per guest for each change. For example, choosing **2 hours** at 9 am makes the reminder due at 11 am. The deadline must be before the session starts.
+
+1. Open **Guest switching and automatic follow-up → Reminder rule for this change**.
+2. Under **Recipients**, choose **All awaiting a reply** or **Only guests with a prepared link**.
+3. Set **Send after** to **30 minutes**, **2 hours** or **1 day**. Expand **Review recipients**, then choose **Schedule reminders** and confirm.
+4. Stay on the page until scheduling finishes. Calit saves each guest separately. If it stops partway through, refresh and check which guests already have a deadline before trying again.
+
+For one guest, **Remind once in 30 min** uses the shortest interval. Scheduling again keeps an existing deadline. Use **Stop one-time follow-up** in the guest list to cancel it.
+
+Calit checks eligibility again when the reminder is due and skips guests who already responded. A reminder replaces the previous pending link. Losing Pro turns off pending reminders and guest offers. Restoring Pro leaves them off.
+
+## Prepare a follow-up through the API
+
+Use [the Events API](/events-api/reference) to call `POST /v1/publications/{id}/acknowledgments/prepare` with the current `expected_sequence`, the selected guest’s email and an idempotency key. Your application decides how to send the prepared message.
+
+[Calendar invitations](/managed/calendar-invitations) · [Programs and schedules](/managed/programs-and-schedules) · [Calendar behavior](/getting-started/calendar-behavior)

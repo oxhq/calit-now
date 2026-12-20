@@ -16,9 +16,11 @@ Free includes one active program. Pro allows 10 and adds repeat sessions and pro
 
 ## Import a roster
 
-Choose **Import roster** on either plan. Upload a CSV or paste rows with the headers `email,tracks`. Use `*` for every session or separate track names with `|`.
+Choose **Import roster** on either plan. Upload a CSV or paste rows with the headers **email,tracks**. Use `*` for every session or separate track names with `|`.
 
-Check the assignments before applying. Matching emails replace existing choices and access settings. Free and Pro each allow up to 1,000 distinct stored schedules per program, including inactive ones. Calit saves the whole batch together. Importing sends no email and uses no invitations.
+Check the assignments before applying. For CSV imports, matching emails replace existing choices and access settings. Free and Pro each allow up to 1,000 distinct stored schedules per program, including inactive ones. Calit saves the whole batch together. Importing sends no email and uses no invitations.
+
+On Pro, [Google Sheets roster sync](/managed/google-sheets) can maintain the same program roster. Use commas between track names in a Sheet. The sync preserves existing access settings and skips unchanged assignments, so a guest who switched sessions keeps the new date.
 
 ## Invite people to a session
 
@@ -42,8 +44,14 @@ When a session has a positive capacity, people who request a full session join t
 
 The program view shows the current choice and waitlist position. Check the session's local date and time before reassignment. Capacity is checked again when a choice is saved, so the response can change if another organizer action happened first.
 
+## Moving a guest after a change
+
+Pro organizers can offer other active sessions from the same program when a published event changes. Open **Guests → Guest switching and automatic follow-up**, review the available dates and choose **Save guest options**. A guest with an eligible private link can choose another offered session. Calit checks the seat and schedule again when the guest confirms, then queues the old invitation’s cancellation and the replacement invitation together. A full session, stale event version or unavailable event leaves the original place unchanged.
+
+On both plans, an organizer can [move a guest who rejected a change](/managed/change-follow-up#move-a-guest-yourself). The guest’s track rules become individual session assignments. A Pro organizer can also request calendar updates before confirming. Check both sessions’ invitations after the move.
+
 ## Changes and cancellations
 
 Removing a session removes it from that program's personal schedules. The original Studio event remains available. A published event keeps its stable page when edited or cancelled. Existing calendar copies and subscriptions follow their own provider rules.
 
-[Change acknowledgments](/managed/change-follow-up) · [Calendar invitations](/managed/calendar-invitations) · [Limits](/getting-started/limits)
+[Change acknowledgments](/managed/change-follow-up) · [Google Sheets roster sync](/managed/google-sheets) · [Calendar invitations](/managed/calendar-invitations) · [Limits](/getting-started/limits)

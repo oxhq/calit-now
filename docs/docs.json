@@ -36,6 +36,7 @@
         "pages": [
           "managed/publish-and-share",
           "managed/programs-and-schedules",
+          "managed/google-sheets",
           "managed/change-follow-up",
           "managed/calendar-embeds",
           "managed/smart-links",
